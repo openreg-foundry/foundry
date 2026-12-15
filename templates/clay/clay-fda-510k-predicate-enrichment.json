@@ -1,0 +1,29 @@
+{
+  "name": "Clay HTTP Recipe — FDA 510(k) PDF Predicate & Recall Enrichment",
+  "target_actor": "openreg-foundry~fda-510k-predicate-graph",
+  "clay_http_api_config": {
+    "method": "POST",
+    "endpoint": "https://api.apify.com/v2/acts/openreg-foundry~fda-510k-predicate-graph/run-sync-get-dataset-items?format=json&clean=true",
+    "headers": {
+      "Authorization": "Bearer {{YOUR_APIFY_TOKEN}}",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "kNumbers": ["{{k_number_column}}"],
+      "extractPdfPredicates": true,
+      "includeMaudeTrends": true,
+      "includeRecalls": true,
+      "maxRecords": 5
+    }
+  },
+  "recommended_clay_columns": [
+    "k_number",
+    "device_name",
+    "applicant",
+    "product_code",
+    "predicate_extraction_status",
+    "predicate_count",
+    "predicate_devices",
+    "linked_recall_count"
+  ]
+}

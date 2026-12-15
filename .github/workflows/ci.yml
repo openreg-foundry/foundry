@@ -1,0 +1,30 @@
+name: CI Tests & Contract Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-python-and-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Python Unit & Schema Tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate Static Actor Contracts
+        run: python3 ops/canary.py
+
+  test-mcp-server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run MCP Server Tests
+        working-directory: mcp-server
+        run: npm test

@@ -1,0 +1,69 @@
+{
+  "title": "FDA 510(k) Predicate Graph & MAUDE Radar Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "kNumbers": {
+      "title": "Specific 510(k) K-Numbers",
+      "type": "array",
+      "description": "Optional list of exact FDA 510(k) numbers to enrich (e.g., [\"K231290\", \"K240040\"]).",
+      "editor": "stringList",
+      "prefill": ["K231290"]
+    },
+    "productCodes": {
+      "title": "FDA 3-Letter Product Codes",
+      "type": "array",
+      "description": "Fetch recent 510(k) clearances and MAUDE trends for specific 3-letter FDA product codes (e.g., [\"QIH\", \"QAS\", \"DQA\"]).",
+      "editor": "stringList",
+      "default": []
+    },
+    "applicantQuery": {
+      "title": "Applicant / Manufacturer Name",
+      "type": "string",
+      "description": "Optional substring search for applicant/company name.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "decisionDateFrom": {
+      "title": "Decision Date From (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Lower bound for FDA 510(k) decision date.",
+      "editor": "textfield",
+      "default": "2023-01-01"
+    },
+    "extractPdfPredicates": {
+      "title": "Parse 510(k) Summary PDFs for Predicate K-Numbers",
+      "type": "boolean",
+      "description": "Download official FDA 510(k) Summary PDFs to extract structured predicate device K/DEN/P numbers and page citations.",
+      "default": true
+    },
+    "includeMaudeTrends": {
+      "title": "Include MAUDE Problem-Code Rollups",
+      "type": "boolean",
+      "description": "Query openFDA MAUDE device adverse event counts and top problem categories per product code (passive surveillance counts only).",
+      "default": true
+    },
+    "includeRecalls": {
+      "title": "Include FDA Device Recalls",
+      "type": "boolean",
+      "description": "Cross-reference openFDA RES recall events for matched K-numbers and product codes.",
+      "default": true
+    },
+    "maxRecords": {
+      "title": "Maximum 510(k) Records",
+      "type": "integer",
+      "description": "Hard cap on enriched 510(k) records per run to control Pay-Per-Event spend.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "openFdaApiKey": {
+      "title": "Optional openFDA API Key",
+      "type": "string",
+      "description": "Optional user-supplied openFDA API key for higher burst throughput.",
+      "editor": "textfield",
+      "isSecret": true,
+      "default": ""
+    }
+  }
+}

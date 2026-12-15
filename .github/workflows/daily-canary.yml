@@ -1,0 +1,26 @@
+name: Daily Synthetic Canary
+
+on:
+  schedule:
+    - cron: "0 5 * * *" # 06:00 CET
+  workflow_dispatch:
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Canary Suite
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          APIFY_USERNAME: ${{ secrets.APIFY_USERNAME }}
+        run: |
+          if [ -n "${APIFY_TOKEN}" ]; then
+            python3 ops/canary.py --live --out reports/canary-latest.json
+          else
+            echo "APIFY_TOKEN not yet configured; running static contract check only."
+            python3 ops/canary.py
+          fi

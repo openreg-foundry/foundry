@@ -1,0 +1,43 @@
+{
+  "title": "EU EUDAMED Device & Economic Operator Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Extraction Mode",
+      "type": "string",
+      "description": "Query EUDAMED Devices/UDI-DI records or Economic Operators (SRN Actors).",
+      "enum": ["devices", "actors"],
+      "default": "devices"
+    },
+    "searchQuery": {
+      "title": "Search Query (Device Name, Trade Name, UDI-DI, or Company Name)",
+      "type": "string",
+      "description": "Keyword, UDI-DI code, Basic UDI-DI, or manufacturer/actor name.",
+      "editor": "textfield",
+      "prefill": "stent"
+    },
+    "countryIso2": {
+      "title": "Country Filter (ISO-2)",
+      "type": "string",
+      "description": "Optional ISO-2 country filter (e.g., DE, NL, FR, US).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "riskClass": {
+      "title": "MDR/IVDR Risk Class Filter",
+      "type": "string",
+      "description": "Optional risk class filter (e.g., CLASS_I, CLASS_IIA, CLASS_IIB, CLASS_III).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxRecords": {
+      "title": "Maximum Records",
+      "type": "integer",
+      "description": "Hard cap on records returned to control Pay-Per-Event spend.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    }
+  }
+}

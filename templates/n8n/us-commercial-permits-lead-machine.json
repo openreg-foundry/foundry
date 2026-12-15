@@ -1,0 +1,62 @@
+{
+  "name": "Daily High-Value US Commercial Building Permits Lead Machine to Slack & CRM",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "days", "triggerAtHour": 7 }]
+        }
+      },
+      "id": "trigger-daily",
+      "name": "Daily 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/openreg-foundry~us-commercial-permits-unified/run-sync-get-dataset-items?format=json&clean=true",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"cities\": [\"nyc\", \"chicago\", \"austin\", \"seattle\", \"san_francisco\"],\n  \"minValuationUsd\": 250000,\n  \"commercialOnly\": true,\n  \"tradeFilter\": [\"hvac\", \"solar\", \"electrical\", \"tenant_improvement\"],\n  \"maxRecordsPerCity\": 20\n}"
+      },
+      "id": "apify-permits",
+      "name": "Fetch Unified Commercial Permits",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nreturn items.map(p => ({\n  json: {\n    lead_title: `${p.city_label} | $${Number(p.estimated_valuation_usd || 0).toLocaleString()} | ${(p.inferred_trades || []).join(', ')}`,\n    permit_number: p.permit_number,\n    address: p.address,\n    contractor: p.contractor_or_applicant,\n    owner: p.owner_name,\n    issue_date: p.issue_date,\n    description: p.description\n  }\n}));"
+      },
+      "id": "format-leads",
+      "name": "Normalize Commercial Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Commercial Permits Lead Machine (5 Official Socrata APIs)\nPulls >$250k commercial HVAC, Solar, Electrical & TI permits across NYC, Chicago, Austin, Seattle, and SF in one normalized schema.\n\n*Need n8n Cloud?* {{N8N_AFFILIATE_URL}}\n*Actor:* https://apify.com/openreg-foundry/us-commercial-permits-unified"
+      },
+      "id": "sticky-permits",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 80]
+    }
+  ],
+  "connections": {
+    "Daily 07:00": {
+      "main": [[{ "node": "Fetch Unified Commercial Permits", "type": "main", "index": 0 }]]
+    },
+    "Fetch Unified Commercial Permits": {
+      "main": [[{ "node": "Normalize Commercial Leads", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

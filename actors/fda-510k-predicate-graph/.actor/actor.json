@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "fda-510k-predicate-graph",
+  "title": "FDA 510(k) Predicate Graph, MAUDE Trends & Warning Letter Intel",
+  "description": "Extracts structured predicate device trees (K/DEN/P numbers) directly from FDA 510(k) Summary PDFs, flags 21 CFR 807.93 Statements, clusters MAUDE IMDRF problem trends, and joins FDA recalls & CDRH warning letters. Zero-proxy, agent/MCP-ready.",
+  "version": "1.0.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

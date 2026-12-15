@@ -1,0 +1,42 @@
+{
+  "title": "CMS Healthcare Facility Deficiencies & Quality Feed Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "states": {
+      "title": "U.S. State Codes (2-Letter)",
+      "type": "array",
+      "description": "Filter by U.S. state abbreviations (e.g., [\"TX\", \"FL\", \"CA\"]). Leave empty for nationwide.",
+      "editor": "stringList",
+      "prefill": ["TX"]
+    },
+    "minSeverityCodes": {
+      "title": "Scope & Severity Codes Filter",
+      "type": "array",
+      "description": "CMS scope/severity letters (G-I = Actual Harm; J-L = Immediate Jeopardy). Leave empty for all severities.",
+      "editor": "stringList",
+      "default": ["G", "H", "I", "J", "K", "L"]
+    },
+    "surveyDateFrom": {
+      "title": "Survey Date From (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Return citations with survey_date on or after this date.",
+      "editor": "textfield",
+      "default": "2025-01-01"
+    },
+    "enrichWithProviderInfo": {
+      "title": "Join Provider Quality & Star Ratings (4pq5-n9py)",
+      "type": "boolean",
+      "description": "Enrich each citation with facility star ratings, certified beds, phone number, and ownership type from CMS 4pq5-n9py.",
+      "default": true
+    },
+    "maxRecords": {
+      "title": "Maximum Citation Records",
+      "type": "integer",
+      "description": "Hard cap on records returned per run.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Unified US Commercial Building Permits Feed Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "cities": {
+      "title": "Target US Metros",
+      "type": "array",
+      "description": "Official Socrata Open Data cities to query and normalize into a single schema.",
+      "editor": "stringList",
+      "default": ["chicago", "austin", "seattle", "san_francisco", "nyc"]
+    },
+    "minValuationUsd": {
+      "title": "Minimum Estimated Project Valuation (USD)",
+      "type": "integer",
+      "description": "Filter out minor residential repairs; set to 250000+ for high-value commercial projects.",
+      "default": 250000,
+      "minimum": 0
+    },
+    "commercialOnly": {
+      "title": "Commercial & Multi-Family Projects Only",
+      "type": "boolean",
+      "description": "Filter out single-family residential permits using deterministic permit-type and description rules.",
+      "default": true
+    },
+    "tradeFilter": {
+      "title": "Optional Trade Tag Filter",
+      "type": "array",
+      "description": "Filter to specific inferred trades (e.g., [\"hvac\", \"solar\", \"electrical\", \"plumbing\", \"tenant_improvement\", \"new_construction\"]). Empty = all trades.",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxRecordsPerCity": {
+      "title": "Max Normalized Permits Per City",
+      "type": "integer",
+      "description": "Cap records returned per city to control Pay-Per-Event spend.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 250
+    },
+    "socrataAppToken": {
+      "title": "Optional Socrata App Token",
+      "type": "string",
+      "description": "Optional free Socrata X-App-Token for higher throughput.",
+      "editor": "textfield",
+      "isSecret": true,
+      "default": ""
+    }
+  }
+}

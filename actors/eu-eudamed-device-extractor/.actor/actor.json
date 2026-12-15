@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "eu-eudamed-device-extractor",
+  "title": "EU EUDAMED Medical Device, UDI-DI & Economic Operator (SRN) Extractor",
+  "description": "Queries official EU EUDAMED public JSON endpoints for UDI-DI / Basic UDI-DI medical devices and Economic Operators (Manufacturers, Authorized Representatives, Importers) with SRN normalization. Zero-proxy, agent/MCP-ready.",
+  "version": "1.0.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

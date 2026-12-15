@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "clinicaltrials-device-intel",
+  "title": "ClinicalTrials.gov Medical Device Trials & Sponsor Pipeline Intel",
+  "description": "Extracts structured Medical Device clinical trials from official ClinicalTrials.gov API v2: NCT IDs, sponsors, device intervention names, primary completion dates, comparator arms, and posted adverse-event flags. Zero-proxy, MCP/n8n-ready.",
+  "version": "1.0.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

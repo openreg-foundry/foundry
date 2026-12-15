@@ -1,0 +1,54 @@
+{
+  "name": "Weekly CMS Immediate Jeopardy Healthcare Facility Signals",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "triggerAtDay": [2], "triggerAtHour": 8 }]
+        }
+      },
+      "id": "trigger-tuesday",
+      "name": "Every Tuesday 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/openreg-foundry~cms-facility-deficiencies/run-sync-get-dataset-items?format=json&clean=true",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"states\": [\"TX\", \"FL\", \"CA\", \"OH\", \"PA\"],\n  \"minSeverityCodes\": [\"G\", \"H\", \"I\", \"J\", \"K\", \"L\"],\n  \"surveyDateFrom\": \"2025-06-01\",\n  \"enrichWithProviderInfo\": true,\n  \"maxRecords\": 100\n}"
+      },
+      "id": "apify-cms",
+      "name": "Fetch Enriched CMS Deficiencies",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [{ "value1": "={{$json.is_immediate_jeopardy}}", "value2": true }]
+        }
+      },
+      "id": "filter-ij",
+      "name": "Filter Immediate Jeopardy (J-L)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "Every Tuesday 08:00": {
+      "main": [[{ "node": "Fetch Enriched CMS Deficiencies", "type": "main", "index": 0 }]]
+    },
+    "Fetch Enriched CMS Deficiencies": {
+      "main": [[{ "node": "Filter Immediate Jeopardy (J-L)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

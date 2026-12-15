@@ -1,0 +1,36 @@
+{
+  "name": "@openreg-foundry/mcp-server",
+  "mcpName": "io.github.openreg-foundry/openreg-mcp",
+  "version": "1.0.0",
+  "description": "Edge-metered Model Context Protocol (MCP) server for OpenReg Foundry: FDA 510(k) PDF Predicate Graph & MAUDE Trends, EU EUDAMED, ClinicalTrials.gov Device Intel, CMS Facility Deficiencies, and Unified US Commercial Permits.",
+  "type": "module",
+  "bin": {
+    "openreg-mcp": "./src/index.mjs"
+  },
+  "main": "./src/index.mjs",
+  "files": [
+    "src/",
+    "server.json",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node ./src/index.mjs",
+    "test": "node --test ./test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "fda",
+    "510k",
+    "eudamed",
+    "clinicaltrials",
+    "cms",
+    "building-permits",
+    "apify",
+    "regulatory-intelligence"
+  ],
+  "license": "MIT"
+}

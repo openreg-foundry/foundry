@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.openreg-foundry/openreg-mcp",
+  "title": "OpenReg Foundry — Regulatory & Public-Data Intelligence MCP",
+  "description": "Query FDA 510(k) PDF predicate trees + MAUDE trends, EU EUDAMED devices/SRNs, ClinicalTrials.gov device trials, CMS healthcare deficiency citations, and unified US commercial building permits directly from Claude, Cursor, or any MCP agent.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/openreg-foundry/openreg-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@openreg-foundry/mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify API token used for Pay-Per-Event metered execution of OpenReg Foundry Actors.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "APIFY_USERNAME",
+          "description": "Optional Apify namespace override (defaults to openreg-foundry).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

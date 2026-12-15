@@ -1,0 +1,10 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Europe/Amsterdam 0 6 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Run the OpenReg Foundry daily synthetic canary in '/Users/tom/Documents/AI Projects/OpenReg Foundry': execute `python3 ops/canary.py --live --out reports/canary-latest.json`. If every Actor passes with 100% schema health, log a 1-line OK note in reports/canary-log.md and stop. If any Actor fails due to upstream API or PDF schema drift, inspect the error, patch the parser in actors/<slug>/src/, run `python3 -m unittest discover -s tests -v`, redeploy the fixed Actor via `apify push`, and record the self-heal event in reports/canary-log.md."
+  ]
+}

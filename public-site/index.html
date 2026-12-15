@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenReg Foundry — Regulatory & Public-Data Intelligence for AI Agents, n8n & Clay</title>
+  <meta name="description" content="Zero-proxy FDA 510(k) PDF predicate graphs, EU EUDAMED UDI extractors, ClinicalTrials.gov device intel, CMS healthcare deficiencies, and unified US commercial permits via Apify & MCP." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OpenReg Foundry MCP & Data Suite",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform",
+    "description": "Edge-metered Model Context Protocol (MCP) server and Apify Pay-Per-Event Actors extracting structured FDA 510(k) PDF predicate trees, EU EUDAMED records, ClinicalTrials.gov device trials, CMS deficiencies, and US commercial building permits.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.05",
+      "priceCurrency": "USD",
+      "description": "Pay-Per-Event starting at $0.05 per run plus per-record metering"
+    }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b0f14; --panel:#131a22; --border:#233040; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; --ok:#34d399; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    main { max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
+    .badge { display:inline-block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ok); border:1px solid rgba(52,211,153,.35); padding:4px 10px; border-radius:999px; margin-bottom:14px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); margin:0 0 12px; letter-spacing:-.02em; }
+    p.lead { color:var(--muted); font-size:1.08rem; max-width: 720px; margin:0; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:18px; margin: 28px 0 40px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; }
+    .card h2 { font-size:1.08rem; margin:0 0 8px; }
+    .card p { font-size:.93rem; color:var(--muted); margin:0 0 12px; }
+    .meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.8rem; color:var(--accent); }
+    pre { background:#070a0e; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:.85rem; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">100% Official Public APIs · Zero Proxies · MCP Ready</span>
+      <h1>OpenReg Foundry</h1>
+      <p class="lead">Canonical regulatory and public-data intelligence pipelines built for AI agents (MCP), MedTech RA/QA teams, n8n workflows, and Clay enrichment tables—metered transparently via Pay-Per-Event.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>FDA 510(k) PDF Predicate Graph &amp; MAUDE</h2>
+        <p>Extracts cited predicate K/DEN/P numbers directly from official FDA 510(k) Summary PDFs, flags 21 CFR 807.93 Statements, and joins MAUDE passive-surveillance problem counts &amp; recalls.</p>
+        <div class="meta">openreg-foundry/fda-510k-predicate-graph · $0.02/record</div>
+      </article>
+      <article class="card">
+        <h2>EU EUDAMED Device &amp; SRN Extractor</h2>
+        <p>Normalized UDI-DI, Basic UDI-DI, EMDN nomenclature, MDR/IVDR risk class, and Economic Operator (SRN) records from official European Commission public JSON endpoints.</p>
+        <div class="meta">openreg-foundry/eu-eudamed-device-extractor · $0.01/record</div>
+      </article>
+      <article class="card">
+        <h2>ClinicalTrials.gov Device Pipeline</h2>
+        <p>Filtered strictly to Medical Device interventional studies: NCT IDs, sponsors, device names, primary completion dates, FDA-regulated flags, and serious adverse event counts.</p>
+        <div class="meta">openreg-foundry/clinicaltrials-device-intel · $0.01/record</div>
+      </article>
+      <article class="card">
+        <h2>CMS Facility Deficiencies + Star Ratings</h2>
+        <p>Joins CMS Nursing Home Health Deficiencies (<code>r5ix-sfxw</code>) with Provider Quality &amp; Contact data (<code>4pq5-n9py</code>), flagging Actual Harm (G–I) and Immediate Jeopardy (J–L).</p>
+        <div class="meta">openreg-foundry/cms-facility-deficiencies · $0.005/record</div>
+      </article>
+      <article class="card">
+        <h2>Unified US Commercial Building Permits</h2>
+        <p>Normalizes official Socrata Open Data APIs across NYC, Chicago, Austin, Seattle &amp; SF into one commercial lead schema with deterministic trade tagging (HVAC, Solar, Electrical, TI).</p>
+        <div class="meta">openreg-foundry/us-commercial-permits-unified · $0.004/record</div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Connect Any MCP Agent in 10 Seconds</h2>
+      <pre>{
+  "mcpServers": {
+    "openreg-foundry": {
+      "command": "npx",
+      "args": ["-y", "@openreg-foundry/mcp-server"],
+      "env": { "APIFY_TOKEN": "YOUR_APIFY_TOKEN" }
+    }
+  }
+}</pre>
+      <p>Machine-readable index: <a href="/llms.txt">/llms.txt</a></p>
+    </section>
+
+    <footer>
+      <strong>Disclaimer:</strong> OpenReg Foundry synthesizes official public government records (FDA, EC EUDAMED, NIH ClinicalTrials.gov, CMS, municipal Socrata open-data portals) for informational and research purposes only. Outputs are not legal, regulatory, financial, or clinical advice. FDA MAUDE data is passive surveillance lacking usage denominators and cannot establish device failure rates.
+    </footer>
+  </main>
+</body>
+</html>

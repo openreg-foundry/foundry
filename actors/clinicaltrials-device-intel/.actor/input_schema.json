@@ -1,0 +1,42 @@
+{
+  "title": "ClinicalTrials.gov Medical Device Intel Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queryTerm": {
+      "title": "Search Query (Condition, Device Name, or Technology)",
+      "type": "string",
+      "description": "Full-text search across ClinicalTrials.gov v2 studies (e.g., 'continuous glucose monitor', 'AI radiology', 'pulsed field ablation').",
+      "editor": "textfield",
+      "prefill": "AI radiology"
+    },
+    "sponsor": {
+      "title": "Sponsor / Company Name",
+      "type": "string",
+      "description": "Optional lead sponsor filter (e.g., 'Medtronic', 'Abbott').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "statuses": {
+      "title": "Study Statuses",
+      "type": "array",
+      "description": "Filter by ClinicalTrials.gov overallStatus values.",
+      "editor": "stringList",
+      "default": ["RECRUITING", "ACTIVE_NOT_RECRUITING", "COMPLETED"]
+    },
+    "deviceInterventionsOnly": {
+      "title": "Filter Strictly to DEVICE Interventions",
+      "type": "boolean",
+      "description": "Keep only studies containing at least one intervention with type == DEVICE.",
+      "default": true
+    },
+    "maxRecords": {
+      "title": "Maximum Studies",
+      "type": "integer",
+      "description": "Hard cap on normalized device-trial records returned.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    }
+  }
+}

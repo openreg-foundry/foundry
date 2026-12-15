@@ -1,0 +1,29 @@
+{
+  "name": "Clay HTTP Recipe — Unified US Commercial Permits Enricher",
+  "target_actor": "openreg-foundry~us-commercial-permits-unified",
+  "clay_http_api_config": {
+    "method": "POST",
+    "endpoint": "https://api.apify.com/v2/acts/openreg-foundry~us-commercial-permits-unified/run-sync-get-dataset-items?format=json&clean=true",
+    "headers": {
+      "Authorization": "Bearer {{YOUR_APIFY_TOKEN}}",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "cities": ["chicago", "austin", "seattle", "san_francisco", "nyc"],
+      "minValuationUsd": 250000,
+      "commercialOnly": true,
+      "tradeFilter": ["hvac", "solar", "electrical"],
+      "maxRecordsPerCity": 25
+    }
+  },
+  "recommended_clay_columns": [
+    "city_label",
+    "permit_number",
+    "issue_date",
+    "estimated_valuation_usd",
+    "address",
+    "contractor_or_applicant",
+    "owner_name",
+    "inferred_trades"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Clay HTTP Recipe — CMS Healthcare Facility Deficiency Signals",
+  "target_actor": "openreg-foundry~cms-facility-deficiencies",
+  "clay_http_api_config": {
+    "method": "POST",
+    "endpoint": "https://api.apify.com/v2/acts/openreg-foundry~cms-facility-deficiencies/run-sync-get-dataset-items?format=json&clean=true",
+    "headers": {
+      "Authorization": "Bearer {{YOUR_APIFY_TOKEN}}",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "states": ["{{state_column}}"],
+      "minSeverityCodes": ["G", "H", "I", "J", "K", "L"],
+      "surveyDateFrom": "2025-01-01",
+      "enrichWithProviderInfo": true,
+      "maxRecords": 50
+    }
+  },
+  "recommended_clay_columns": [
+    "cms_certification_number_ccn",
+    "provider_name",
+    "state",
+    "telephone_number",
+    "overall_rating",
+    "scope_severity_code",
+    "is_immediate_jeopardy",
+    "deficiency_category"
+  ]
+}

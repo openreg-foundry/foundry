@@ -1,0 +1,10 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Europe/Amsterdam 0 16 * * 5",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Generate the weekly OpenReg Foundry Executive CEO Report in '/Users/tom/Documents/AI Projects/OpenReg Foundry': run `python3 ops/portfolio_telemetry.py --write-report`, review reports/canary-log.md and recent git commits, verify monthly spend is below the $50 alert cap, and summarize Revenue, Paid Users, Run Success Rate, Bugs Self-Healed, Distribution Shipped, and whether any 1% human decision is needed."
+  ]
+}
