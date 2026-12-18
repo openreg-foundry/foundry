@@ -44,8 +44,14 @@ def apify_req(path: str, token: str, method: str = "GET", body: dict | None = No
     if data is not None:
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as he:
+        err_body = he.read().decode("utf-8", errors="replace")
+        if he.code != 404:
+            print(f"Apify API error {he.code} on {method} {path}: {err_body}", file=sys.stderr)
+        raise
 
 
 def collect_source_files(actor_dir: Path) -> list[dict]:
@@ -88,7 +94,6 @@ def upsert_and_build_actor(slug: str, token: str, username: str) -> dict:
         "name": slug,
         "title": actor_meta["title"],
         "description": actor_meta["description"],
-        "readme": readme,
         "defaultRunOptions": {
             "build": "latest",
             "timeoutSecs": 300,
@@ -110,7 +115,6 @@ def upsert_and_build_actor(slug: str, token: str, username: str) -> dict:
             body={
                 "title": actor_meta["title"],
                 "description": actor_meta["description"],
-                "readme": readme,
                 "defaultRunOptions": actor_payload["defaultRunOptions"],
             },
         )

@@ -28,7 +28,7 @@ ACTORS = [
         "slug": "fda-510k-predicate-graph",
         "ppe_start_usd": 0.05,
         "ppe_unit_usd": 0.02,
-        "canary_input": {"kNumbers": ["K231290"], "maxRecords": 1, "extractPdfPredicates": True, "includeMaudeTrends": False},
+        "canary_input": {"kNumbers": ["K233247"], "maxRecords": 1, "extractPdfPredicates": True, "includeMaudeTrends": True},
         "required_keys": ["k_number", "predicate_extraction_status", "predicate_devices", "disclaimer"],
     },
     {
@@ -105,7 +105,7 @@ def run_live_apify_canaries(token: str, username: str) -> list[dict]:
             if isinstance(items, list) and items:
                 first = items[0]
                 missing = [k for k in spec["required_keys"] if k not in first]
-            status = "pass" if (isinstance(items, list) and not missing) else "fail"
+            status = "pass" if (isinstance(items, list) and len(items) > 0 and not missing) else "fail"
             reports.append({
                 "actor": spec["slug"],
                 "status": status,
@@ -117,7 +117,20 @@ def run_live_apify_canaries(token: str, username: str) -> list[dict]:
     return reports
 
 
+def load_env() -> None:
+    env_path = ROOT / ".env"
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip())
+
+
 def main() -> int:
+    load_env()
     parser = argparse.ArgumentParser(description="OpenReg Foundry Canary Runner")
     parser.add_argument("--live", action="store_true", help="Execute live 1-record runs against Apify Store.")
     parser.add_argument("--out", default="", help="Optional JSON report output path.")

@@ -45,12 +45,13 @@ def _build_510k_search_query(actor_input: dict[str, Any]) -> str:
 async def _fetch_json_with_retry(
     client: httpx.AsyncClient,
     url: str,
-    params: dict[str, Any] | None = None,
+    api_key: str = "",
     retries: int = 3,
 ) -> dict[str, Any] | None:
+    full_url = f"{url}&api_key={api_key}" if api_key else url
     for attempt in range(retries):
         try:
-            resp = await client.get(url, params=params, timeout=25.0)
+            resp = await client.get(full_url, timeout=25.0)
             if resp.status_code == 404:
                 return None
             if resp.status_code in (429, 500, 502, 503, 504):
@@ -108,9 +109,6 @@ async def run_pipeline(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
     include_recalls = bool(actor_input.get("includeRecalls", True))
 
     search_q = _build_510k_search_query(actor_input)
-    base_params: dict[str, Any] = {}
-    if api_key:
-        base_params["api_key"] = api_key
 
     results: list[dict[str, Any]] = []
     maude_cache: dict[str, dict[str, Any]] = {}
@@ -122,7 +120,7 @@ async def run_pipeline(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
         while len(raw_510ks) < max_records:
             batch_limit = min(100, max_records - len(raw_510ks))
             url = f"{OPENFDA_BASE}/510k.json?search={search_q}&limit={batch_limit}&skip={skip}"
-            payload = await _fetch_json_with_retry(client, url, params=base_params or None)
+            payload = await _fetch_json_with_retry(client, url, api_key=api_key)
             if not payload or not payload.get("results"):
                 break
             batch = payload["results"]
@@ -153,7 +151,7 @@ async def run_pipeline(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
                         f"{OPENFDA_BASE}/event.json?"
                         f'search=device.device_report_product_code:"{product_code}"&limit=100'
                     )
-                    maude_payload = await _fetch_json_with_retry(client, maude_url, params=base_params or None)
+                    maude_payload = await _fetch_json_with_retry(client, maude_url, api_key=api_key)
                     maude_cache[product_code] = summarize_maude_events(
                         product_code, (maude_payload or {}).get("results") or []
                     )
@@ -162,7 +160,7 @@ async def run_pipeline(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
             recalls: list[dict[str, Any]] = []
             if include_recalls and k_number:
                 recall_url = f'{OPENFDA_BASE}/recall.json?search=k_numbers:"{k_number}"&limit=20'
-                recall_payload = await _fetch_json_with_retry(client, recall_url, params=base_params or None)
+                recall_payload = await _fetch_json_with_retry(client, recall_url, api_key=api_key)
                 recalls = (recall_payload or {}).get("results") or []
 
             record = normalize_510k_record(

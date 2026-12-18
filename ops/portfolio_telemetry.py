@@ -92,7 +92,20 @@ def render_weekly_report(stats: list[dict], spend: dict) -> str:
     ])
 
 
+def load_env() -> None:
+    env_path = ROOT / ".env"
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip())
+
+
 def main() -> int:
+    load_env()
     parser = argparse.ArgumentParser(description="Generate OpenReg Foundry telemetry & CEO report.")
     parser.add_argument("--spend", type=float, default=1.0, help="Current month estimated cloud/LLM spend in USD.")
     parser.add_argument("--write-report", action="store_true", help="Write markdown report into reports/weekly/.")

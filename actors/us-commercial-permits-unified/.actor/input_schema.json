@@ -43,8 +43,7 @@
       "type": "string",
       "description": "Optional free Socrata X-App-Token for higher throughput.",
       "editor": "textfield",
-      "isSecret": true,
-      "default": ""
+      "isSecret": true
     }
   }
 }

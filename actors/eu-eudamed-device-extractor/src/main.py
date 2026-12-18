@@ -55,9 +55,15 @@ async def run_pipeline(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
 
     records: list[dict[str, Any]] = []
     page = 0
-    page_size = min(50, max_records)
+    page_size = max(10, min(50, max_records))
 
-    async with httpx.AsyncClient(headers={"User-Agent": USER_AGENT, "Accept": "application/json"}) as client:
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://ec.europa.eu/tools/eudamed/",
+    }
+    async with httpx.AsyncClient(headers=headers, follow_redirects=True) as client:
         while len(records) < max_records:
             params: dict[str, Any] = {
                 "page": page,

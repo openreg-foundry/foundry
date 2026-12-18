@@ -25,7 +25,7 @@ async def _fetch_city_permits(
 ) -> list[dict[str, Any]]:
     cfg = CITY_CONFIGS[city_key]
     params = {
-        "$limit": min(500, max_records * 5),
+        "$limit": max(100, min(1000, max_records * 15)),
         "$order": f"{cfg['order_field']} DESC",
     }
 

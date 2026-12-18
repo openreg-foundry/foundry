@@ -62,8 +62,7 @@
       "type": "string",
       "description": "Optional user-supplied openFDA API key for higher burst throughput.",
       "editor": "textfield",
-      "isSecret": true,
-      "default": ""
+      "isSecret": true
     }
   }
 }

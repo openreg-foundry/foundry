@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "cms-facility-deficiencies",
-  "title": "CMS Nursing Home & Healthcare Deficiency Citations + Quality Feed",
+  "title": "CMS Healthcare Facility Deficiencies & Star Ratings",
   "description": "Queries official CMS Provider Data Catalog APIs (r5ix-sfxw Health Deficiencies joined with 4pq5-n9py Provider Information) to output Clay/n8n-ready healthcare facility citations, scope/severity flags (Immediate Jeopardy J-L), star ratings, and contact details. Zero-proxy.",
   "version": "1.0.0",
   "meta": {

@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "us-commercial-permits-unified",
-  "title": "Unified US Major-Metro Commercial Building Permits Feed (Socrata Open APIs)",
+  "title": "Unified US Major-Metro Commercial Building Permits",
   "description": "Normalizes official Socrata Open Data REST APIs across NYC, Chicago, Austin, Seattle, and San Francisco into ONE Clay/n8n-ready commercial construction lead schema with automatic trade classification (HVAC, Solar, Electrical, Plumbing, Tenant Buildout) and valuation filters. Zero proxies.",
   "version": "1.0.0",
   "meta": {

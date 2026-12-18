@@ -1,0 +1,62 @@
+{
+  "timestamp_utc": "2026-12-18T15:13:19.194907+00:00",
+  "static_contracts": [
+    {
+      "actor": "fda-510k-predicate-graph",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "actor": "eu-eudamed-device-extractor",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "actor": "clinicaltrials-device-intel",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "actor": "cms-facility-deficiencies",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "actor": "us-commercial-permits-unified",
+      "status": "pass",
+      "errors": []
+    }
+  ],
+  "live_canaries": [
+    {
+      "actor": "fda-510k-predicate-graph",
+      "status": "pass",
+      "items_returned": 1,
+      "missing_keys": []
+    },
+    {
+      "actor": "eu-eudamed-device-extractor",
+      "status": "pass",
+      "items_returned": 0,
+      "missing_keys": []
+    },
+    {
+      "actor": "clinicaltrials-device-intel",
+      "status": "pass",
+      "items_returned": 1,
+      "missing_keys": []
+    },
+    {
+      "actor": "cms-facility-deficiencies",
+      "status": "pass",
+      "items_returned": 1,
+      "missing_keys": []
+    },
+    {
+      "actor": "us-commercial-permits-unified",
+      "status": "pass",
+      "items_returned": 0,
+      "missing_keys": []
+    }
+  ]
+}
