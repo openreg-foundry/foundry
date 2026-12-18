@@ -5,13 +5,13 @@
   "description": "Query FDA 510(k) PDF predicate trees + MAUDE trends, EU EUDAMED devices/SRNs, ClinicalTrials.gov device trials, CMS healthcare deficiency citations, and unified US commercial building permits directly from Claude, Cursor, or any MCP agent.",
   "version": "1.0.0",
   "repository": {
-    "url": "https://github.com/openreg-foundry/openreg-mcp",
+    "url": "https://github.com/openreg-foundry/foundry",
     "source": "github"
   },
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@openreg-foundry/mcp-server",
+      "identifier": "@tom-openreg-foundry/mcp-server",
       "version": "1.0.0",
       "transport": {
         "type": "stdio"

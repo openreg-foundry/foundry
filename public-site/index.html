@@ -3,96 +3,168 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OpenReg Foundry — Regulatory & Public-Data Intelligence for AI Agents, n8n & Clay</title>
-  <meta name="description" content="Zero-proxy FDA 510(k) PDF predicate graphs, EU EUDAMED UDI extractors, ClinicalTrials.gov device intel, CMS healthcare deficiencies, and unified US commercial permits via Apify & MCP." />
+  <title>OpenReg Foundry — FDA 510(k) Predicate Graphs, ClinicalTrials, CMS &amp; Commercial Permits API/MCP</title>
+  <meta name="description" content="Zero-proxy FDA 510(k) PDF predicate graphs, ClinicalTrials.gov device trials, CMS healthcare deficiencies, and unified US commercial building permits via Apify Pay-Per-Event &amp; MCP." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "OpenReg Foundry MCP & Data Suite",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Cross-platform",
-    "description": "Edge-metered Model Context Protocol (MCP) server and Apify Pay-Per-Event Actors extracting structured FDA 510(k) PDF predicate trees, EU EUDAMED records, ClinicalTrials.gov device trials, CMS deficiencies, and US commercial building permits.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.05",
-      "priceCurrency": "USD",
-      "description": "Pay-Per-Event starting at $0.05 per run plus per-record metering"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "OpenReg Foundry MCP Server (@tom-openreg-foundry/mcp-server)",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform",
+        "url": "https://openreg-foundry.pages.dev",
+        "softwareVersion": "1.0.0",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.05",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "OpenReg Foundry Weekly Public Regulatory & Commercial Permit Sample Digest",
+        "description": "Weekly updated sample extracts from official U.S. FDA 510(k) Summary PDFs, ClinicalTrials.gov API v2, CMS Provider Data Catalog, and Socrata municipal commercial permits.",
+        "dateModified": "2026-12-18 18:33 UTC",
+        "creator": {"@type": "Organization", "name": "OpenReg Foundry", "url": "https://github.com/openreg-foundry/foundry"}
+      }
+    ]
   }
   </script>
   <style>
     :root { --bg:#0b0f14; --panel:#131a22; --border:#233040; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; --ok:#34d399; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    main { max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
-    header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
-    .badge { display:inline-block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ok); border:1px solid rgba(52,211,153,.35); padding:4px 10px; border-radius:999px; margin-bottom:14px; }
-    h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); margin:0 0 12px; letter-spacing:-.02em; }
-    p.lead { color:var(--muted); font-size:1.08rem; max-width: 720px; margin:0; }
-    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:18px; margin: 28px 0 40px; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; }
-    .card h2 { font-size:1.08rem; margin:0 0 8px; }
-    .card p { font-size:.93rem; color:var(--muted); margin:0 0 12px; }
-    .meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.8rem; color:var(--accent); }
-    pre { background:#070a0e; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; }
-    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:.85rem; }
+    main { max-width: 1080px; margin: 0 auto; padding: 44px 24px 80px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+    .badge { display:inline-block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ok); border:1px solid rgba(52,211,153,.35); padding:4px 10px; border-radius:999px; margin-bottom:12px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin:0 0 10px; letter-spacing:-.02em; }
+    h2 { font-size: 1.3rem; margin: 36px 0 12px; }
+    p.lead { color:var(--muted); font-size:1.05rem; max-width: 780px; margin:0; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:16px; margin: 24px 0 36px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; }
+    .card h3 { font-size:1.02rem; margin:0 0 8px; }
+    .card p { font-size:.9rem; color:var(--muted); margin:0 0 12px; }
+    .meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.78rem; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:.86rem; margin-bottom:12px; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    th { background:#0f151d; color:var(--muted); font-weight:600; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.82rem; color:#bae6fd; }
+    pre { background:#070a0e; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.85rem; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:.84rem; }
     a { color:var(--accent); text-decoration:none; }
     a:hover { text-decoration:underline; }
+    .small { color:var(--muted); font-size:.85rem; }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <span class="badge">100% Official Public APIs · Zero Proxies · MCP Ready</span>
+      <span class="badge">Live Public APIs · Zero Proxies · Pay-Per-Event &amp; MCP Ready</span>
       <h1>OpenReg Foundry</h1>
-      <p class="lead">Canonical regulatory and public-data intelligence pipelines built for AI agents (MCP), MedTech RA/QA teams, n8n workflows, and Clay enrichment tables—metered transparently via Pay-Per-Event.</p>
+      <p class="lead">Structured regulatory &amp; canonical public-data pipelines for MedTech RA/QA teams, AI agents (MCP), n8n workflows, and Clay enrichment tables. Updated weekly from official government APIs &amp; PDFs.</p>
+      <p class="small" style="margin-top:10px;">Last automated refresh: <code>2026-12-18 18:33 UTC</code> · <a href="https://apify.com/openreg-foundry">Apify Store Profile</a> · <a href="https://github.com/openreg-foundry/foundry">GitHub &amp; n8n Templates</a> · <a href="/llms.txt">llms.txt</a></p>
     </header>
 
     <section class="grid">
       <article class="card">
-        <h2>FDA 510(k) PDF Predicate Graph &amp; MAUDE</h2>
-        <p>Extracts cited predicate K/DEN/P numbers directly from official FDA 510(k) Summary PDFs, flags 21 CFR 807.93 Statements, and joins MAUDE passive-surveillance problem counts &amp; recalls.</p>
-        <div class="meta">openreg-foundry/fda-510k-predicate-graph · $0.02/record</div>
+        <div>
+          <h3><a href="https://apify.com/openreg-foundry/fda-510k-predicate-graph">FDA 510(k) PDF Predicate Graph</a></h3>
+          <p>Extracts cited predicate K/DEN/P numbers &amp; page snippets directly from FDA 510(k) Summary PDFs, flags 21 CFR 807.93 Statements, and joins MAUDE counts &amp; recalls.</p>
+        </div>
+        <div class="meta">$0.05 start + $0.02/record</div>
       </article>
       <article class="card">
-        <h2>EU EUDAMED Device &amp; SRN Extractor</h2>
-        <p>Normalized UDI-DI, Basic UDI-DI, EMDN nomenclature, MDR/IVDR risk class, and Economic Operator (SRN) records from official European Commission public JSON endpoints.</p>
-        <div class="meta">openreg-foundry/eu-eudamed-device-extractor · $0.01/record</div>
+        <div>
+          <h3><a href="https://apify.com/openreg-foundry/clinicaltrials-device-intel">ClinicalTrials.gov Device Intel</a></h3>
+          <p>Filters ClinicalTrials.gov API v2 strictly to Medical Device interventional trials with sponsors, completion dates, and serious adverse event counts.</p>
+        </div>
+        <div class="meta">$0.05 start + $0.01/record</div>
       </article>
       <article class="card">
-        <h2>ClinicalTrials.gov Device Pipeline</h2>
-        <p>Filtered strictly to Medical Device interventional studies: NCT IDs, sponsors, device names, primary completion dates, FDA-regulated flags, and serious adverse event counts.</p>
-        <div class="meta">openreg-foundry/clinicaltrials-device-intel · $0.01/record</div>
+        <div>
+          <h3><a href="https://apify.com/openreg-foundry/cms-facility-deficiencies">CMS Facility Deficiencies</a></h3>
+          <p>Joins CMS Nursing Home Health Deficiencies (<code>r5ix-sfxw</code>) with Star Ratings &amp; Contact info (<code>4pq5-n9py</code>), flagging Immediate Jeopardy (J–L).</p>
+        </div>
+        <div class="meta">$0.05 start + $0.005/record</div>
       </article>
       <article class="card">
-        <h2>CMS Facility Deficiencies + Star Ratings</h2>
-        <p>Joins CMS Nursing Home Health Deficiencies (<code>r5ix-sfxw</code>) with Provider Quality &amp; Contact data (<code>4pq5-n9py</code>), flagging Actual Harm (G–I) and Immediate Jeopardy (J–L).</p>
-        <div class="meta">openreg-foundry/cms-facility-deficiencies · $0.005/record</div>
-      </article>
-      <article class="card">
-        <h2>Unified US Commercial Building Permits</h2>
-        <p>Normalizes official Socrata Open Data APIs across NYC, Chicago, Austin, Seattle &amp; SF into one commercial lead schema with deterministic trade tagging (HVAC, Solar, Electrical, TI).</p>
-        <div class="meta">openreg-foundry/us-commercial-permits-unified · $0.004/record</div>
+        <div>
+          <h3><a href="https://apify.com/openreg-foundry/us-commercial-permits-unified">US Commercial Permits Feed</a></h3>
+          <p>Normalizes NYC, Chicago, Austin, Seattle &amp; SF Socrata Open Data APIs into one commercial lead schema with deterministic trade tagging.</p>
+        </div>
+        <div class="meta">$0.05 start + $0.004/record</div>
       </article>
     </section>
 
     <section>
-      <h2>Connect Any MCP Agent in 10 Seconds</h2>
+      <h2>Connect Any MCP Agent (Claude Desktop / Cursor)</h2>
       <pre>{
   "mcpServers": {
     "openreg-foundry": {
       "command": "npx",
-      "args": ["-y", "@openreg-foundry/mcp-server"],
+      "args": ["-y", "@tom-openreg-foundry/mcp-server"],
       "env": { "APIFY_TOKEN": "YOUR_APIFY_TOKEN" }
     }
   }
 }</pre>
-      <p>Machine-readable index: <a href="/llms.txt">/llms.txt</a></p>
+    </section>
+
+    <section>
+      <h2>Live Sample: FDA 510(k) PDF-Extracted Predicate Graph (Product Codes QAS / QIH / DQA)</h2>
+      <table>
+        <thead><tr><th>510(k)</th><th>Code</th><th>Device Name</th><th>Applicant</th><th>Extracted Predicates (PDF)</th></tr></thead>
+        <tbody><tr><td><code>K252084</code></td><td>QIH</td><td>AI4CMR v2.0</td><td>Ai4medimaging Medical Solutions S.A.</td><td><code>K220624, K242781</code></td></tr>
+<tr><td><code>K252007</code></td><td>QIH</td><td>BlineSlide</td><td>Deep Breathe, Inc.</td><td><code>K223771, K232501</code></td></tr>
+<tr><td><code>K260032</code></td><td>QIH</td><td>Morph</td><td>BeauBrain Healthcare, Inc.</td><td><code>K170981</code></td></tr>
+<tr><td><code>K240642</code></td><td>QIH</td><td>SMART Bun-Yo-Matic CT</td><td>Disior, Ltd.</td><td><code>K223757</code></td></tr>
+<tr><td><code>K251656</code></td><td>QIH</td><td>Careverse CoronaryDoc (Careverse CoronaryDoc)</td><td>Careverse Technology Pte. , Ltd.</td><td><code>K202280</code></td></tr>
+<tr><td><code>K233247</code></td><td>QAS</td><td>Heuron ICH</td><td>Heuron Co., Ltd.</td><td><code>K221240</code></td></tr>
+<tr><td><code>K250330</code></td><td>QIH</td><td>3mensio Workstation</td><td>Pie Medical Imaging BV</td><td><code>K153736, K213544</code></td></tr>
+<tr><td><code>K261870</code></td><td>DQA</td><td>ANNE Limb</td><td>Sibel Health</td><td><code>K240305</code></td></tr></tbody>
+      </table>
+      <p class="small">Need full historical runs or custom product codes? <a href="https://apify.com/openreg-foundry/fda-510k-predicate-graph">Run FDA 510(k) Predicate Graph on Apify →</a></p>
+
+      <h2>Live Sample: Recent High-Value US Commercial Building Permits (&ge;$250k)</h2>
+      <table>
+        <thead><tr><th>Metro</th><th>Issued</th><th>Valuation</th><th>Address</th><th>Inferred Trades</th></tr></thead>
+        <tbody><tr><td>Chicago, IL</td><td>2026-12-17</td><td>$455,750</td><td>1930 W MONTROSE AVE</td><td><code>hvac, electrical, plumbing, tenant_improvement</code></td></tr>
+<tr><td>Chicago, IL</td><td>2026-12-17</td><td>$600,000</td><td>151 N FRANKLIN ST</td><td><code>hvac, solar, electrical, plumbing</code></td></tr>
+<tr><td>Seattle, WA</td><td></td><td>$1,000,000</td><td>629 S INDUSTRIAL WAY</td><td><code>hvac, tenant_improvement</code></td></tr>
+<tr><td>Seattle, WA</td><td></td><td>$556,000</td><td>1124 COLUMBIA ST</td><td><code>tenant_improvement</code></td></tr>
+<tr><td>New York City, NY</td><td>2024-09-27</td><td>$3,000,000</td><td>5 WEST   13 STREET Manhattan</td><td><code>hvac</code></td></tr>
+<tr><td>New York City, NY</td><td>2025-02-03</td><td>$4,000,000</td><td>655 MADISON AVENUE Manhattan</td><td><code>hvac</code></td></tr></tbody>
+      </table>
+      <p class="small">Automate daily pulls into Clay, HubSpot, or Slack: <a href="https://apify.com/openreg-foundry/us-commercial-permits-unified">Run Unified US Commercial Permits on Apify →</a></p>
+
+      <h2>Live Sample: CMS Actual Harm &amp; Immediate Jeopardy Deficiencies (Joined w/ Star Ratings)</h2>
+      <table>
+        <thead><tr><th>Facility</th><th>State</th><th>Survey Date</th><th>Scope / Severity</th><th>Rating</th></tr></thead>
+        <tbody><tr><td>Avir at Gainesville</td><td>TX</td><td>2026-10-01</td><td><code>J</code> (immediate_jeopardy)</td><td>1★</td></tr>
+<tr><td>Stonebrook Post Acute</td><td>CA</td><td>2026-09-30</td><td><code>G</code> (actual_harm)</td><td>3★</td></tr>
+<tr><td>GARNET HILL REHABILITATION AND SKILLED CARE</td><td>TX</td><td>2026-09-29</td><td><code>J</code> (immediate_jeopardy)</td><td>2★</td></tr>
+<tr><td>RIVER OAKS HEALTH AND REHABILITATION CENTER</td><td>TX</td><td>2026-09-29</td><td><code>G</code> (actual_harm)</td><td>1★</td></tr>
+<tr><td>Diversicare of Luling</td><td>TX</td><td>2026-09-28</td><td><code>G</code> (actual_harm)</td><td>4★</td></tr>
+<tr><td>GOLDEN HEIGHTS HEALTHCARE</td><td>CA</td><td>2026-09-28</td><td><code>G</code> (actual_harm)</td><td>4★</td></tr></tbody>
+      </table>
+      <p class="small"><a href="https://apify.com/openreg-foundry/cms-facility-deficiencies">Run CMS Facility Deficiencies on Apify →</a></p>
+
+      <h2>Live Sample: Active Medical Device Clinical Trials (ClinicalTrials.gov API v2)</h2>
+      <table>
+        <thead><tr><th>NCT ID</th><th>Lead Sponsor</th><th>Study Title</th><th>Status</th><th>Est. Completion</th></tr></thead>
+        <tbody><tr><td><code>NCT06478108</code></td><td>Second Affiliated Hospital of Guangzhou Me</td><td>Interventional Software for Multi-immunotherapy of Solid Tumors</td><td>RECRUITING</td><td>2028-12-30</td></tr>
+<tr><td><code>NCT06526468</code></td><td>China-Japan Friendship Hospital</td><td>Chinese PE Multimodality Imaging Artificial Intelligence Study</td><td>RECRUITING</td><td>2027-09-01</td></tr>
+<tr><td><code>NCT06118840</code></td><td>Jinling Hospital, China</td><td>IDEAL Study: Blinded RCT for the Impact of AI Model for Cerebral</td><td>RECRUITING</td><td>2026-07</td></tr>
+<tr><td><code>NCT06597968</code></td><td>University Hospitals Cleveland Medical Cen</td><td>Evaluating the Real World Performance of an AI Based Lung Nodule</td><td>ACTIVE_NOT_RECRUITING</td><td>2027-04-25</td></tr>
+<tr><td><code>NCT05255926</code></td><td>Zhongnan Hospital</td><td>CXCR4-targeted PET/CT Imaging in Hematological Malignancies</td><td>RECRUITING</td><td>2026-12-31</td></tr>
+<tr><td><code>NCT07073430</code></td><td>Renmin Hospital of Wuhan University</td><td>Development and Demonstration of a Precision Prevention and Trea</td><td>RECRUITING</td><td>2026-10-31</td></tr></tbody>
+      </table>
+      <p class="small"><a href="https://apify.com/openreg-foundry/clinicaltrials-device-intel">Run ClinicalTrials Device Intel on Apify →</a></p>
     </section>
 
     <footer>
-      <strong>Disclaimer:</strong> OpenReg Foundry synthesizes official public government records (FDA, EC EUDAMED, NIH ClinicalTrials.gov, CMS, municipal Socrata open-data portals) for informational and research purposes only. Outputs are not legal, regulatory, financial, or clinical advice. FDA MAUDE data is passive surveillance lacking usage denominators and cannot establish device failure rates.
+      <strong>Disclaimer:</strong> OpenReg Foundry synthesizes official public government records (U.S. FDA openFDA &amp; CDRH PDFs, NIH ClinicalTrials.gov, CMS Provider Data Catalog, municipal Socrata open-data portals) for informational and research use only. Outputs are not legal, regulatory, financial, or clinical advice. FDA MAUDE data is passive surveillance lacking usage denominators and cannot establish device failure rates.
     </footer>
   </main>
 </body>

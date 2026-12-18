@@ -13,18 +13,17 @@ test("initialize returns MCP protocol version and tools capability", async () =>
   assert.ok(res.result.capabilities.tools);
 });
 
-test("tools/list exposes all 5 OpenReg Foundry tools", async () => {
+test("tools/list exposes all 4 live OpenReg Foundry tools", async () => {
   const res = await handleJsonRpcMessage({
     jsonrpc: "2.0",
     id: 2,
     method: "tools/list",
   });
-  assert.equal(res.result.tools.length, 5);
+  assert.equal(res.result.tools.length, 4);
   assert.deepEqual(
     getPublicToolsList().map((t) => t.name),
     [
       "fda_510k_predicate_graph",
-      "eu_eudamed_search",
       "clinicaltrials_device_intel",
       "cms_facility_deficiencies",
       "us_commercial_permits",

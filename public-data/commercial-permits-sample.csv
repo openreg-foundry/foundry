@@ -1,0 +1,7 @@
+city_label,permit_number,issue_date,estimated_valuation_usd,address,contractor_or_applicant,owner_name,inferred_trades
+"Chicago, IL",101087726,2026-12-17,455750,1930 W MONTROSE AVE,"ELKINS, RONALD T","APD ELECTRIC, INC.","[""hvac"", ""electrical"", ""plumbing"", ""tenant_improvement""]"
+"Chicago, IL",101087921,2026-12-17,600000,151 N FRANKLIN ST,CITRIN COOPERMAN,"SPECTOR, SCOTT","[""hvac"", ""solar"", ""electrical"", ""plumbing""]"
+"Seattle, WA",7174256-CN,,1000000,629 S INDUSTRIAL WAY,,,"[""hvac"", ""tenant_improvement""]"
+"Seattle, WA",7174509-CN,,556000,1124 COLUMBIA ST,,,"[""tenant_improvement""]"
+"New York City, NY",Permit is no,2024-09-27,3000000,5 WEST   13 STREET Manhattan,NORTHEAST SPECIALIST GROU,LEGION INVESTMENT GROUP,"[""hvac""]"
+"New York City, NY",Permit is no,2025-02-03,4000000,655 MADISON AVENUE Manhattan,BREEZE NATIONAL INC,EXTELL DEVELOPMENT,"[""hvac""]"

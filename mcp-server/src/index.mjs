@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /**
  * OpenReg Foundry — Edge-Metered MCP Server (JSON-RPC 2.0 over stdio)
  *
@@ -38,22 +39,6 @@ export const TOOL_DEFINITIONS = [
         includeMaudeTrends: { type: "boolean", default: true },
         includeRecalls: { type: "boolean", default: true },
         maxRecords: { type: "integer", default: 10, minimum: 1, maximum: 200 },
-      },
-    },
-  },
-  {
-    name: "eu_eudamed_search",
-    actorSlug: "eu-eudamed-device-extractor",
-    description:
-      "Search official European Commission EUDAMED public medical device UDI-DI records or Economic Operators (Manufacturers, Authorized Representatives, Importers with SRN).",
-    inputSchema: {
-      type: "object",
-      properties: {
-        mode: { type: "string", enum: ["devices", "actors"], default: "devices" },
-        searchQuery: { type: "string", description: "Device trade name, UDI-DI, or company name." },
-        countryIso2: { type: "string", description: "Optional ISO-2 country filter (DE, NL, FR, US)." },
-        riskClass: { type: "string", description: "Optional MDR/IVDR risk class filter." },
-        maxRecords: { type: "integer", default: 25, minimum: 1, maximum: 200 },
       },
     },
   },

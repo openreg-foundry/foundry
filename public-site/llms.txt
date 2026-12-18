@@ -1,28 +1,31 @@
 # OpenReg Foundry — Machine-Readable Dataset & MCP Index (llms.txt)
 
 > Zero-proxy, agent-native regulatory & canonical public-data intelligence tools built exclusively on official government REST APIs and public regulatory PDFs.
+> Last refreshed: 2026-12-18 18:33 UTC
 
 ## MCP Server (Claude, Cursor, Windsurf, Custom Agents)
-- Package: `@openreg-foundry/mcp-server` (`npx -y @openreg-foundry/mcp-server`)
+- npm Package: `@tom-openreg-foundry/mcp-server` (`npx -y @tom-openreg-foundry/mcp-server`)
 - Registry Name: `io.github.openreg-foundry/openreg-mcp`
 - Auth: Requires `APIFY_TOKEN` (Pay-Per-Event metered at the edge via Apify API)
+- GitHub & Free n8n/Clay Templates: https://github.com/openreg-foundry/foundry
 
-## Flagship Data Utilities (Apify Store Pay-Per-Event)
-1. **FDA 510(k) Predicate Graph, MAUDE Trends & Recalls** (`openreg-foundry/fda-510k-predicate-graph`)
-   - Sources: `api.fda.gov/device/510k.json`, `accessdata.fda.gov/cdrh_docs`, `api.fda.gov/device/event.json`, `api.fda.gov/device/recall.json`
-   - Moat: Extracts structured predicate K/DEN/P numbers & page citations from 510(k) Summary PDFs, flags 21 CFR 807.93 Statements, aggregates passive-surveillance MAUDE problem counts.
-2. **EU EUDAMED Medical Device & Economic Operator Extractor** (`openreg-foundry/eu-eudamed-device-extractor`)
-   - Source: `ec.europa.eu/tools/eudamed/api`
-   - Moat: Clean UDI-DI, Basic UDI-DI, EMDN nomenclature, risk class, and SRN normalization.
-3. **ClinicalTrials.gov Medical Device Trials & Sponsor Pipeline Intel** (`openreg-foundry/clinicaltrials-device-intel`)
-   - Source: `clinicaltrials.gov/api/v2/studies`
-   - Moat: Strict `DEVICE`-intervention filtering, primary completion dates, FDA-regulated device flags, and serious adverse event counts.
-4. **CMS Healthcare Facility Deficiencies & Quality Feed** (`openreg-foundry/cms-facility-deficiencies`)
-   - Sources: `data.cms.gov/provider-data/api/1/datastore/query/r5ix-sfxw/0` joined with `4pq5-n9py/0`
-   - Moat: Joins severity codes (G-I Actual Harm, J-L Immediate Jeopardy) with facility star ratings, beds, ownership, and contact records.
-5. **Unified US Major-Metro Commercial Building Permits Feed** (`openreg-foundry/us-commercial-permits-unified`)
-   - Sources: Official Socrata SODA APIs for NYC (`rbx6-tga4`), Chicago (`ydr8-5enu`), Austin (`3syk-w9eu`), Seattle (`76t5-zqzr`), and San Francisco (`p4e4-a5a7`)
-   - Moat: One normalized commercial lead schema with deterministic trade classification (HVAC, Solar, Electrical, Plumbing, Tenant Improvement).
+## Live Published Apify Actors (Pay-Per-Event w/ Store Discounts)
+1. **FDA 510(k) Predicate Graph, MAUDE & Recall Intel**
+   - URL: https://apify.com/openreg-foundry/fda-510k-predicate-graph
+   - Actor ID: `openreg-foundry~fda-510k-predicate-graph`
+   - Moat: Extracts structured predicate K/DEN/P numbers & page citations from official FDA 510(k) Summary PDFs, flags 21 CFR 807.93 Statements, aggregates passive-surveillance MAUDE problem counts, joins FDA recalls.
+2. **ClinicalTrials.gov Medical Device Trials & Pipeline**
+   - URL: https://apify.com/openreg-foundry/clinicaltrials-device-intel
+   - Actor ID: `openreg-foundry~clinicaltrials-device-intel`
+   - Moat: Filters ClinicalTrials.gov API v2 strictly to DEVICE interventional studies with sponsors, completion dates, and serious adverse event counts.
+3. **CMS Healthcare Facility Deficiencies & Star Ratings**
+   - URL: https://apify.com/openreg-foundry/cms-facility-deficiencies
+   - Actor ID: `openreg-foundry~cms-facility-deficiencies`
+   - Moat: Joins CMS `r5ix-sfxw` health deficiencies (G-I Actual Harm, J-L Immediate Jeopardy) with `4pq5-n9py` star ratings, beds, ownership, and phone numbers.
+4. **Unified US Major-Metro Commercial Building Permits**
+   - URL: https://apify.com/openreg-foundry/us-commercial-permits-unified
+   - Actor ID: `openreg-foundry~us-commercial-permits-unified`
+   - Moat: Normalizes official Socrata APIs across NYC, Chicago, Austin, Seattle & San Francisco into one commercial lead schema with deterministic trade tagging (HVAC, Solar, Electrical, Plumbing, TI).
 
 ## Disclaimer
-All outputs synthesize public government records for informational and research use only. Not legal, regulatory, financial, or clinical advice.
+Informational public-data synthesis only. Not legal, regulatory, financial, or clinical advice. FDA MAUDE data is passive surveillance lacking usage denominators.
