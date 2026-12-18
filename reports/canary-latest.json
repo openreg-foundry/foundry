@@ -1,13 +1,8 @@
 {
-  "timestamp_utc": "2026-12-18T15:16:06.507616+00:00",
+  "timestamp_utc": "2026-12-18T15:23:58.523935+00:00",
   "static_contracts": [
     {
       "actor": "fda-510k-predicate-graph",
-      "status": "pass",
-      "errors": []
-    },
-    {
-      "actor": "eu-eudamed-device-extractor",
       "status": "pass",
       "errors": []
     },
@@ -32,12 +27,6 @@
       "actor": "fda-510k-predicate-graph",
       "status": "pass",
       "items_returned": 1,
-      "missing_keys": []
-    },
-    {
-      "actor": "eu-eudamed-device-extractor",
-      "status": "fail",
-      "items_returned": 0,
       "missing_keys": []
     },
     {

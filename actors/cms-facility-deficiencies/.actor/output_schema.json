@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "CMS Facility Deficiencies Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "CMS Facility Citations (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "csv": {
+      "type": "string",
+      "title": "CMS Facility Citations (CSV)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"
+    }
+  }
+}

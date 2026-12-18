@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "FDA 510(k) Predicate Graph & MAUDE Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Enriched 510(k) Clearances (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "csv": {
+      "type": "string",
+      "title": "Enriched 510(k) Clearances (CSV)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"
+    }
+  }
+}

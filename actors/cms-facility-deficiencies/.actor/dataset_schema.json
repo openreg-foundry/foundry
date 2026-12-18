@@ -1,0 +1,47 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "cms_certification_number_ccn": { "type": "string", "title": "CCN" },
+      "provider_name": { "type": "string", "title": "Facility Name" },
+      "state": { "type": "string", "title": "State" },
+      "survey_date": { "type": "string", "title": "Survey Date" },
+      "scope_severity_code": { "type": "string", "title": "Severity Code" },
+      "severity_tier": { "type": "string", "title": "Severity Tier" },
+      "overall_rating": { "type": ["string", "integer", "null"], "title": "Star Rating" },
+      "telephone_number": { "type": "string", "title": "Phone" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "cms_certification_number_ccn",
+          "provider_name",
+          "state",
+          "survey_date",
+          "scope_severity_code",
+          "severity_tier",
+          "overall_rating",
+          "telephone_number"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "cms_certification_number_ccn": { "label": "CCN", "format": "text" },
+          "provider_name": { "label": "Facility", "format": "text" },
+          "state": { "label": "State", "format": "text" },
+          "survey_date": { "label": "Survey Date", "format": "text" },
+          "scope_severity_code": { "label": "Code", "format": "text" },
+          "severity_tier": { "label": "Severity Tier", "format": "text" },
+          "overall_rating": { "label": "Stars", "format": "text" },
+          "telephone_number": { "label": "Phone", "format": "text" }
+        }
+      }
+    }
+  }
+}

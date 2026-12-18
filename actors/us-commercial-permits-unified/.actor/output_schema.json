@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Unified US Commercial Permits Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Normalized Commercial Permits (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "csv": {
+      "type": "string",
+      "title": "Normalized Commercial Permits (CSV)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"
+    }
+  }
+}

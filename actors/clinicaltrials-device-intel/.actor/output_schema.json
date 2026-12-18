@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ClinicalTrials.gov Device Trials Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Medical Device Trials (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "csv": {
+      "type": "string",
+      "title": "Medical Device Trials (CSV)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"
+    }
+  }
+}

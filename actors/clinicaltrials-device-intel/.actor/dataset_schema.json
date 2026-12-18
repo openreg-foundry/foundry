@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "nct_id": { "type": "string", "title": "NCT ID" },
+      "brief_title": { "type": "string", "title": "Title" },
+      "lead_sponsor": { "type": "string", "title": "Lead Sponsor" },
+      "overall_status": { "type": "string", "title": "Status" },
+      "enrollment_count": { "type": ["integer", "null"], "title": "Enrollment" },
+      "primary_completion_date": { "type": "string", "title": "Primary Completion" },
+      "source_url": { "type": "string", "title": "ClinicalTrials URL" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "nct_id",
+          "brief_title",
+          "lead_sponsor",
+          "overall_status",
+          "enrollment_count",
+          "primary_completion_date"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "nct_id": { "label": "NCT ID", "format": "text" },
+          "brief_title": { "label": "Title", "format": "text" },
+          "lead_sponsor": { "label": "Lead Sponsor", "format": "text" },
+          "overall_status": { "label": "Status", "format": "text" },
+          "enrollment_count": { "label": "Enrollment", "format": "number" },
+          "primary_completion_date": { "label": "Completion", "format": "text" }
+        }
+      }
+    }
+  }
+}

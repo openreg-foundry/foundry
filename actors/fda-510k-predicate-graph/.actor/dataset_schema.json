@@ -1,0 +1,48 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "k_number": { "type": "string", "title": "510(k) Number" },
+      "device_name": { "type": "string", "title": "Device Name" },
+      "applicant": { "type": "string", "title": "Applicant" },
+      "product_code": { "type": "string", "title": "Product Code" },
+      "decision_date": { "type": "string", "title": "Decision Date" },
+      "predicate_extraction_status": { "type": "string", "title": "Predicate Status" },
+      "predicate_count": { "type": "integer", "title": "Predicate Count" },
+      "linked_recall_count": { "type": "integer", "title": "Linked Recalls" },
+      "summary_pdf_url": { "type": ["string", "null"], "title": "Summary PDF URL" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "k_number",
+          "device_name",
+          "applicant",
+          "product_code",
+          "decision_date",
+          "predicate_extraction_status",
+          "predicate_count",
+          "linked_recall_count"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "k_number": { "label": "510(k)", "format": "text" },
+          "device_name": { "label": "Device Name", "format": "text" },
+          "applicant": { "label": "Applicant", "format": "text" },
+          "product_code": { "label": "Prod Code", "format": "text" },
+          "decision_date": { "label": "Decision Date", "format": "text" },
+          "predicate_extraction_status": { "label": "Extraction Status", "format": "text" },
+          "predicate_count": { "label": "Predicates", "format": "number" },
+          "linked_recall_count": { "label": "Recalls", "format": "number" }
+        }
+      }
+    }
+  }
+}

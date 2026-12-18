@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "city_label": { "type": "string", "title": "City" },
+      "permit_number": { "type": "string", "title": "Permit #" },
+      "issue_date": { "type": "string", "title": "Issue Date" },
+      "estimated_valuation_usd": { "type": "number", "title": "Valuation (USD)" },
+      "address": { "type": "string", "title": "Address" },
+      "contractor_or_applicant": { "type": "string", "title": "Contractor" },
+      "owner_name": { "type": "string", "title": "Owner" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "city_label",
+          "permit_number",
+          "issue_date",
+          "estimated_valuation_usd",
+          "address",
+          "contractor_or_applicant",
+          "owner_name"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "city_label": { "label": "City", "format": "text" },
+          "permit_number": { "label": "Permit #", "format": "text" },
+          "issue_date": { "label": "Issue Date", "format": "text" },
+          "estimated_valuation_usd": { "label": "Valuation ($)", "format": "number" },
+          "address": { "label": "Address", "format": "text" },
+          "contractor_or_applicant": { "label": "Contractor", "format": "text" },
+          "owner_name": { "label": "Owner", "format": "text" }
+        }
+      }
+    }
+  }
+}

@@ -71,13 +71,14 @@ def ensure_repo(org: str, repo: str, token: str, private: bool = False) -> dict:
 def push_git(org: str, repo: str, token: str) -> None:
     auth_url = f"https://x-access-token:{token}@github.com/{org}/{repo}.git"
     clean_url = f"https://github.com/{org}/{repo}.git"
-    # Push using ephemeral auth URL, store clean remote URL (never persist token in .git/config)
-    subprocess.run(["git", "-C", str(ROOT), "push", "-u", auth_url, "main"], check=True)
+    # Push using ephemeral auth URL (without -u so token is never written to .git/config)
+    subprocess.run(["git", "-C", str(ROOT), "push", auth_url, "main"], check=True)
     remotes = subprocess.run(["git", "-C", str(ROOT), "remote"], capture_output=True, text=True, check=True).stdout.split()
     if "origin" in remotes:
         subprocess.run(["git", "-C", str(ROOT), "remote", "set-url", "origin", clean_url], check=True)
     else:
         subprocess.run(["git", "-C", str(ROOT), "remote", "add", "origin", clean_url], check=True)
+    subprocess.run(["git", "-C", str(ROOT), "config", "branch.main.remote", "origin"], check=True)
 
 
 def main() -> int:

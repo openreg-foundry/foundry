@@ -8,6 +8,10 @@
     "templateId": "python-empty"
   },
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
   "dockerfile": "../Dockerfile",
   "minMemoryMbytes": 256,
   "maxMemoryMbytes": 512
