@@ -13,6 +13,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+if os.path.exists("/etc/ssl/cert.pem"):
+    os.environ.setdefault("SSL_CERT_FILE", "/etc/ssl/cert.pem")
 import sys
 import urllib.error
 import urllib.request

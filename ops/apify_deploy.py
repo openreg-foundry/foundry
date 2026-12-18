@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import json
 import os
+if os.path.exists("/etc/ssl/cert.pem"):
+    os.environ.setdefault("SSL_CERT_FILE", "/etc/ssl/cert.pem")
 import sys
 import time
 import urllib.error
