@@ -30,22 +30,24 @@ def normalize_eudamed_device(raw: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "record_type": "eudamed_device",
-        "uuid": _pick(raw, "uuid", "ulid", "id"),
+        "uuid": _pick(raw, "uuid", "basicUdiDataUuid", "ulid", "basicUdiDataUlid", "id"),
         "primary_udi_di": _pick(raw, "primaryDi", "primaryUdiDi", "udiDiCode"),
         "basic_udi_di": _pick(raw, "basicUdi", "basicUdiDi", "basicUdiCode"),
-        "trade_name": _pick(raw, "tradeName", "commercialName", "name"),
-        "device_status": _pick(raw, "deviceStatusType", "status", "versionState"),
+        "trade_name": _pick(raw, "tradeName", "deviceName", "commercialName", "deviceModel", "name"),
+        "device_status": _pick(raw, "deviceStatusType", "basicUdiDataVersionState", "status", "versionState"),
         "applicable_legislation": _pick(raw, "applicableLegislation", "legislation"),
         "risk_class": _pick(raw, "riskClass", "riskClassCode"),
         "emdn_code": emdn_code,
         "emdn_description": emdn_desc,
         "manufacturer_name": _pick(raw, "manufacturerName", "actorName"),
         "manufacturer_srn": _pick(raw, "manufacturerSrn", "actorSrn", "srn"),
+        "authorised_representative_name": _pick(raw, "authorisedRepresentativeName"),
+        "authorised_representative_srn": _pick(raw, "authorisedRepresentativeSrn"),
         "manufacturer_country": _pick(raw, "manufacturerCountry", "countryIso2Code", "country"),
         "last_updated": _pick(raw, "lastUpdateDate", "versionDate", "publicationDate"),
         "source_url": (
-            f"https://ec.europa.eu/tools/eudamed/#/screen/search-device/{raw['uuid']}"
-            if raw.get("uuid")
+            f"https://ec.europa.eu/tools/eudamed/#/screen/search-device/{_pick(raw, 'uuid', 'basicUdiDataUuid')}"
+            if _pick(raw, "uuid", "basicUdiDataUuid")
             else "https://ec.europa.eu/tools/eudamed/#/screen/search-device"
         ),
         "disclaimer": DISCLAIMER,

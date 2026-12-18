@@ -52,7 +52,14 @@ def normalize_deficiency_record(
         "cms_certification_number_ccn": ccn,
         "provider_name": (deficiency.get("provider_name") or provider.get("provider_name") or "").strip(),
         "provider_address": (deficiency.get("provider_address") or provider.get("provider_address") or "").strip(),
-        "city_town": (deficiency.get("city_town") or deficiency.get("provider_city") or provider.get("city_town") or "").strip(),
+        "city_town": (
+            deficiency.get("citytown")
+            or deficiency.get("city_town")
+            or deficiency.get("provider_city")
+            or provider.get("citytown")
+            or provider.get("city_town")
+            or ""
+        ).strip(),
         "state": (deficiency.get("state") or deficiency.get("provider_state") or provider.get("state") or "").strip().upper(),
         "zip_code": str(deficiency.get("zip_code") or provider.get("zip_code") or "").strip(),
         "telephone_number": str(provider.get("telephone_number") or "").strip(),

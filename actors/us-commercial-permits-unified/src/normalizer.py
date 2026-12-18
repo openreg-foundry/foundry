@@ -33,7 +33,7 @@ CITY_CONFIGS: dict[str, dict[str, str]] = {
     "san_francisco": {
         "label": "San Francisco, CA",
         "state": "CA",
-        "endpoint": "https://data.sfgov.org/resource/p4e4-a5a7.json",
+        "endpoint": "https://data.sf.gov/resource/p4e4-a5a7.json",
         "order_field": "issued_date",
     },
 }
