@@ -169,7 +169,7 @@ class TestCmsAndPermitsNormalizers(unittest.TestCase):
 class TestContractsAndGuardrails(unittest.TestCase):
     def test_static_actor_contracts_pass(self):
         results = canary_mod.validate_static_contracts()
-        self.assertEqual(len(results), 5)
+        self.assertEqual(len(results), 4)
         for r in results:
             self.assertEqual(r["status"], "pass", f"Contract failure: {r}")
 

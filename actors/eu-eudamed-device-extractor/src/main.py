@@ -24,15 +24,18 @@ async def _get_page(
 ) -> dict[str, Any] | None:
     for attempt in range(retries):
         try:
-            resp = await client.get(url, params=params, timeout=25.0)
+            resp = await client.get(url, params=params, timeout=35.0)
             if resp.status_code == 404:
+                print(f"EUDAMED 404: {resp.url}")
                 return None
-            if resp.status_code in (429, 500, 502, 503, 504):
+            if resp.status_code in (403, 429, 500, 502, 503, 504):
+                print(f"EUDAMED HTTP {resp.status_code} (attempt {attempt + 1}): {resp.text[:200]}")
                 await asyncio.sleep(2.0 * (2**attempt))
                 continue
             resp.raise_for_status()
             return resp.json()
-        except httpx.HTTPError:
+        except httpx.HTTPError as exc:
+            print(f"EUDAMED HTTPError (attempt {attempt + 1}): {exc}")
             if attempt == retries - 1:
                 return None
             await asyncio.sleep(2.0 * (2**attempt))

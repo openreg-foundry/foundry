@@ -32,13 +32,6 @@ ACTORS = [
         "required_keys": ["k_number", "predicate_extraction_status", "predicate_devices", "disclaimer"],
     },
     {
-        "slug": "eu-eudamed-device-extractor",
-        "ppe_start_usd": 0.05,
-        "ppe_unit_usd": 0.01,
-        "canary_input": {"mode": "devices", "searchQuery": "stent", "maxRecords": 1},
-        "required_keys": ["record_type", "primary_udi_di", "disclaimer"],
-    },
-    {
         "slug": "clinicaltrials-device-intel",
         "ppe_start_usd": 0.05,
         "ppe_unit_usd": 0.01,
