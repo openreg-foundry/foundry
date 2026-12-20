@@ -1,0 +1,24 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: Apify API token for Pay-Per-Event metered execution of OpenReg Foundry Actors.
+      apifyUsername:
+        type: string
+        title: Apify Namespace
+        default: openreg-foundry
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@tom-openreg-foundry/mcp-server"],
+      env: {
+        APIFY_TOKEN: config.apifyToken,
+        APIFY_USERNAME: config.apifyUsername || "openreg-foundry"
+      }
+    })

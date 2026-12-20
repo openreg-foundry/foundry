@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FDA 510(k) PDF Predicate Graph, MAUDE Trends &amp; Recall API / MCP Server — OpenReg Foundry</title>
+  <meta name="description" content="Extract structured FDA 510(k) predicate K/DEN/P device trees directly from official CDRH 510(k) Summary PDFs, flag 21 CFR 807.93 Statements, and join openFDA MAUDE problem counts &amp; recalls via API, Apify, n8n, Clay, or MCP." />
+  <link rel="canonical" href="https://openreg-foundry.pages.dev/fda-510k-predicate-graph/" />
+  <style>
+    :root { --bg:#0b0f14; --panel:#131a22; --border:#233040; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    main { max-width:900px; margin:0 auto; padding:44px 24px 80px; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    pre { background:#070a0e; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; margin:20px 0; }
+    .cta { display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; font-weight:600; margin-right:10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/">← Back to OpenReg Foundry</a></p>
+    <h1>FDA 510(k) PDF Predicate Graph, MAUDE Trends &amp; Recall API / MCP</h1>
+    <p>Raw <code>openFDA</code> JSON omits cited predicate devices. OpenReg Foundry downloads official <code>accessdata.fda.gov/cdrh_docs</code> 510(k) Summary PDFs, extracts cited <code>K</code>, <code>DEN</code>, and <code>P</code> predicate numbers with page numbers and confidence snippets, flags <code>21 CFR 807.93</code> Statements, and joins MAUDE passive-surveillance problem counts &amp; FDA recalls.</p>
+    <p>
+      <a class="cta" href="https://apify.com/openreg-foundry/fda-510k-predicate-graph">Run on Apify Store ($0.02/record)</a>
+      <a href="https://github.com/openreg-foundry/foundry/blob/main/templates/n8n/fda-510k-weekly-radar-slack.json">Free n8n Slack Radar Template</a>
+    </p>
+    <div class="box">
+      <h2>Use in Claude Desktop, Cursor, or Any MCP Agent</h2>
+      <pre>{
+  "mcpServers": {
+    "openreg-foundry": {
+      "command": "npx",
+      "args": ["-y", "@tom-openreg-foundry/mcp-server"],
+      "env": { "APIFY_TOKEN": "YOUR_APIFY_TOKEN" }
+    }
+  }
+}</pre>
+      <p>Tool name: <code>fda_510k_predicate_graph</code> — supports <code>kNumbers</code>, <code>productCodes</code> (e.g. <code>["QAS", "QIH", "DQA"]</code>), <code>applicantQuery</code>, and <code>decisionDateFrom</code>.</p>
+    </div>
+    <p style="color:var(--muted);font-size:.86rem;">Disclaimer: Informational public-data synthesis from official U.S. FDA datasets. Not regulatory, legal, or clinical advice. MAUDE is passive surveillance data lacking usage denominators and cannot establish incidence or failure rates.</p>
+  </main>
+</body>
+</html>

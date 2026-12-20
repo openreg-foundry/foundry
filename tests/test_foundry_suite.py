@@ -25,6 +25,7 @@ eudamed_norm = _load_module("eudamed_normalizer", "actors/eu-eudamed-device-extr
 ct_norm = _load_module("ct_normalizer", "actors/clinicaltrials-device-intel/src/normalizer.py")
 cms_norm = _load_module("cms_normalizer", "actors/cms-facility-deficiencies/src/normalizer.py")
 permits_norm = _load_module("permits_normalizer", "actors/us-commercial-permits-unified/src/normalizer.py")
+usaspending_norm = _load_module("usaspending_normalizer", "actors/usaspending-recompete-radar/src/normalizer.py")
 canary_mod = _load_module("ops_canary", "ops/canary.py")
 telemetry_mod = _load_module("ops_telemetry", "ops/portfolio_telemetry.py")
 
@@ -164,6 +165,27 @@ class TestCmsAndPermitsNormalizers(unittest.TestCase):
 
         self.assertIn("hvac", permits_norm.classify_trades("Replace rooftop unit RTU and ductwork"))
         self.assertFalse(permits_norm.is_commercial_permit("Single-family backyard deck", "Residential", "Single Family", 45000.0))
+
+    def test_usaspending_recompete_window_and_normalization(self):
+        from datetime import date
+        ref = date(2026, 12, 20)
+        rec = usaspending_norm.normalize_award_record(
+            {
+                "Award ID": "FA872124C0001",
+                "Recipient Name": "ACME CYBER LLC",
+                "Award Amount": 12500000.5,
+                "Awarding Agency": "Department of Defense",
+                "NAICS Code": "541512",
+                "Start Date": "2024-01-01",
+                "End Date": "2027-04-01",
+                "Description": "Zero trust cybersecurity engineering support",
+                "generated_internal_id": "CONT_AWD_FA872124C0001",
+            },
+            today=ref,
+        )
+        self.assertEqual(rec["recompete_window"], "imminent_0_6m")
+        self.assertEqual(rec["days_until_expiration"], 102)
+        self.assertIn("CONT_AWD_FA872124C0001", rec["usaspending_url"])
 
 
 class TestContractsAndGuardrails(unittest.TestCase):

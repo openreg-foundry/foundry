@@ -1,0 +1,2 @@
+- 2026-12-19 (2026-12-19T05:01:11Z) — OK: All 4 published Actors (`fda-510k-predicate-graph`, `clinicaltrials-device-intel`, `cms-facility-deficiencies`, `us-commercial-permits-unified`) passed live canary (`items_returned=1`, `missing_keys=[]`, `static_contracts=pass`).
+- 2026-12-20 (2026-12-20T05:01:08Z) — OK: All 4 published Actors (`fda-510k-predicate-graph`, `clinicaltrials-device-intel`, `cms-facility-deficiencies`, `us-commercial-permits-unified`) passed live canary (`items_returned=1`, `missing_keys=[]`, `static_contracts=pass`).

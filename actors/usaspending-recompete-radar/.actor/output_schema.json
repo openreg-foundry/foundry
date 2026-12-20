@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "USASpending Contract Awards & Recompete Radar Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Federal Contract Awards (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "csv": {
+      "type": "string",
+      "title": "Federal Contract Awards (CSV)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"
+    }
+  }
+}

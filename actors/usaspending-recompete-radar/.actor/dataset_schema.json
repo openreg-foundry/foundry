@@ -1,0 +1,47 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "award_id": { "type": "string", "title": "Award ID" },
+      "recipient_name": { "type": "string", "title": "Incumbent Contractor" },
+      "award_amount_usd": { "type": "number", "title": "Award Amount ($)" },
+      "awarding_agency": { "type": "string", "title": "Agency" },
+      "naics_code": { "type": "string", "title": "NAICS" },
+      "end_date": { "type": "string", "title": "End Date" },
+      "days_until_expiration": { "type": ["integer", "null"], "title": "Days to Expiry" },
+      "recompete_window": { "type": "string", "title": "Recompete Window" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "award_id",
+          "recipient_name",
+          "award_amount_usd",
+          "awarding_agency",
+          "naics_code",
+          "end_date",
+          "days_until_expiration",
+          "recompete_window"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "award_id": { "label": "Award ID", "format": "text" },
+          "recipient_name": { "label": "Incumbent", "format": "text" },
+          "award_amount_usd": { "label": "Value ($)", "format": "number" },
+          "awarding_agency": { "label": "Agency", "format": "text" },
+          "naics_code": { "label": "NAICS", "format": "text" },
+          "end_date": { "label": "Expires", "format": "text" },
+          "days_until_expiration": { "label": "Days Left", "format": "number" },
+          "recompete_window": { "label": "Window", "format": "text" }
+        }
+      }
+    }
+  }
+}

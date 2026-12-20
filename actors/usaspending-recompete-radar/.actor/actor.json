@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "usaspending-recompete-radar",
+  "title": "USASpending Federal Contract Awards & Recompete Radar",
+  "description": "Queries official USASpending.gov API v2 for U.S. federal contract awards by NAICS code, agency, keyword, and expiration window—flagging upcoming recompete opportunities (0-18 months to expiry) for GovCon BD, Clay, n8n & MCP agents. Zero proxies.",
+  "version": "1.0.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

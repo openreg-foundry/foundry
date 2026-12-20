@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unified US Commercial Building Permits API (NYC, Chicago, Austin, Seattle, SF) — OpenReg Foundry</title>
+  <meta name="description" content="Query official Socrata Open Data building permit APIs across NYC, Chicago, Austin, Seattle, and San Francisco in ONE normalized Clay/n8n/MCP commercial lead schema with automatic HVAC, Solar, Electrical &amp; TI trade tags." />
+  <link rel="canonical" href="https://openreg-foundry.pages.dev/us-commercial-permits/" />
+  <style>
+    :root { --bg:#0b0f14; --panel:#131a22; --border:#233040; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    main { max-width:900px; margin:0 auto; padding:44px 24px 80px; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    pre { background:#070a0e; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; margin:20px 0; }
+    .cta { display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; font-weight:600; margin-right:10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/">← Back to OpenReg Foundry</a></p>
+    <h1>Unified US Major-Metro Commercial Building Permits Feed (API, Clay, n8n &amp; MCP)</h1>
+    <p>Stop maintaining 5 incompatible municipal Socrata schemas. Query official Open Data REST APIs for <strong>NYC, Chicago, Austin, Seattle, and San Francisco</strong> through one normalized commercial construction lead feed—pre-filtered by project valuation (e.g. &ge;$250,000) and deterministically tagged by trade (<code>hvac</code>, <code>solar</code>, <code>electrical</code>, <code>plumbing</code>, <code>roofing</code>, <code>fire_safety</code>, <code>tenant_improvement</code>).</p>
+    <p>
+      <a class="cta" href="https://apify.com/openreg-foundry/us-commercial-permits-unified">Run on Apify Store ($0.004/record)</a>
+      <a href="https://github.com/openreg-foundry/foundry/blob/main/templates/n8n/us-commercial-permits-lead-machine.json">Free n8n Lead Machine Template</a> ·
+      <a href="https://github.com/openreg-foundry/foundry/blob/main/templates/clay/clay-us-commercial-permits.json">Free Clay HTTP Recipe</a>
+    </p>
+    <div class="box">
+      <h2>MCP Tool Configuration</h2>
+      <pre>npx -y @tom-openreg-foundry/mcp-server</pre>
+      <p>Tool name: <code>us_commercial_permits</code> — supports <code>cities</code>, <code>minValuationUsd</code>, <code>commercialOnly</code>, and <code>tradeFilter</code>.</p>
+    </div>
+  </main>
+</body>
+</html>

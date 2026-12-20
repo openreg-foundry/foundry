@@ -1,0 +1,65 @@
+{
+  "title": "USASpending Federal Contract Awards & Recompete Radar Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Optional keywords matching contract description (e.g., [\"cybersecurity\", \"cloud\", \"medical device\"]).",
+      "editor": "stringList",
+      "prefill": ["cybersecurity"]
+    },
+    "naicsCodes": {
+      "title": "NAICS Codes",
+      "type": "array",
+      "description": "Optional 6-digit NAICS codes (e.g., [\"541512\", \"541519\", \"339112\"]).",
+      "editor": "stringList",
+      "default": []
+    },
+    "awardingAgency": {
+      "title": "Awarding Toptier Agency Name",
+      "type": "string",
+      "description": "Optional agency filter (e.g., 'Department of Defense', 'Department of Veterans Affairs', 'Department of Health and Human Services').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "minAwardAmountUsd": {
+      "title": "Minimum Award Amount (USD)",
+      "type": "integer",
+      "description": "Filter out micro-purchases; default $250,000+.",
+      "default": 250000,
+      "minimum": 0
+    },
+    "startDateFrom": {
+      "title": "Time Period Start (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Start of active contract time window.",
+      "editor": "textfield",
+      "default": "2024-01-01"
+    },
+    "endDateTo": {
+      "title": "Time Period End (YYYY-MM-DD)",
+      "type": "string",
+      "description": "End of active contract time window.",
+      "editor": "textfield",
+      "default": "2028-12-31"
+    },
+    "expiringWithinDays": {
+      "title": "Filter Strictly to Contracts Expiring Within N Days (0 = Disabled)",
+      "type": "integer",
+      "description": "Set to 540 (18 months) or 365 (12 months) to return only active upcoming recompete targets. Set 0 to return all matched awards.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1825
+    },
+    "maxRecords": {
+      "title": "Maximum Contract Records",
+      "type": "integer",
+      "description": "Hard cap on records returned to control Pay-Per-Event spend.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    }
+  }
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://openreg-foundry.pages.dev/sitemap.xml
+# Machine-readable LLM & AI Agent catalog:
+# https://openreg-foundry.pages.dev/llms.txt
