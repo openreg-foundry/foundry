@@ -14,10 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ACTOR_SLUGS = [
     "fda-510k-predicate-graph",
-    "eu-eudamed-device-extractor",
     "clinicaltrials-device-intel",
     "cms-facility-deficiencies",
     "us-commercial-permits-unified",
+    "usaspending-recompete-radar",
 ]
 
 

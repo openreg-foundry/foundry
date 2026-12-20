@@ -5,5 +5,6 @@
   <url><loc>https://openreg-foundry.pages.dev/us-commercial-permits/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://openreg-foundry.pages.dev/cms-facility-deficiencies/</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://openreg-foundry.pages.dev/clinicaltrials-device-intel/</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://openreg-foundry.pages.dev/usaspending-recompete-radar/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://openreg-foundry.pages.dev/llms.txt</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

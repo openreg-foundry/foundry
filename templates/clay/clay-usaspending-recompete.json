@@ -1,0 +1,29 @@
+{
+  "name": "Clay HTTP Recipe — USASpending Federal Contract Recompete Radar",
+  "target_actor": "openreg-foundry~usaspending-recompete-radar",
+  "clay_http_api_config": {
+    "method": "POST",
+    "endpoint": "https://api.apify.com/v2/acts/openreg-foundry~usaspending-recompete-radar/run-sync-get-dataset-items?format=json&clean=true",
+    "headers": {
+      "Authorization": "Bearer {{YOUR_APIFY_TOKEN}}",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "naicsCodes": ["541512", "541519"],
+      "minAwardAmountUsd": 500000,
+      "expiringWithinDays": 540,
+      "maxRecords": 25
+    }
+  },
+  "recommended_clay_columns": [
+    "award_id",
+    "recipient_name",
+    "award_amount_usd",
+    "awarding_agency",
+    "naics_code",
+    "end_date",
+    "days_until_expiration",
+    "recompete_window",
+    "usaspending_url"
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USASpending Federal Contract Awards &amp; Recompete Radar API — OpenReg Foundry</title>
+  <meta name="description" content="Query official USASpending.gov API v2 federal contract awards by NAICS code, agency, and keyword with automatic days-until-expiration and recompete urgency classification (imminent 0-6m, upcoming 6-18m)." />
+  <link rel="canonical" href="https://openreg-foundry.pages.dev/usaspending-recompete-radar/" />
+  <style>
+    :root { --bg:#0b0f14; --panel:#131a22; --border:#233040; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    main { max-width:900px; margin:0 auto; padding:44px 24px 80px; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    .cta { display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; font-weight:600; margin-right:10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/">← Back to OpenReg Foundry</a></p>
+    <h1>USASpending Federal Contract Awards &amp; Recompete Radar</h1>
+    <p>Built on the official U.S. Treasury <code>api.usaspending.gov/api/v2/search/spending_by_award/</code> API. Filter federal contracts by NAICS code, keyword, agency, and minimum dollar threshold—automatically computing <code>days_until_expiration</code> and <code>recompete_window</code> (<code>imminent_0_6m</code>, <code>upcoming_6_18m</code>) for GovCon BD, Clay enrichment tables, and n8n Slack alerts.</p>
+    <p>
+      <a class="cta" href="https://apify.com/openreg-foundry/usaspending-recompete-radar">Run on Apify Store ($0.008/record)</a>
+      <a href="https://github.com/openreg-foundry/foundry/blob/main/templates/n8n/usaspending-recompete-alerts.json">Free n8n Recompete Alert Workflow</a> ·
+      <a href="https://github.com/openreg-foundry/foundry/blob/main/templates/clay/clay-usaspending-recompete.json">Free Clay HTTP Recipe</a>
+    </p>
+  </main>
+</body>
+</html>

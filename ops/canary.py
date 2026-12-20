@@ -52,6 +52,13 @@ ACTORS = [
         "canary_input": {"cities": ["chicago"], "minValuationUsd": 100000, "maxRecordsPerCity": 1},
         "required_keys": ["city_key", "permit_number", "estimated_valuation_usd", "inferred_trades"],
     },
+    {
+        "slug": "usaspending-recompete-radar",
+        "ppe_start_usd": 0.05,
+        "ppe_unit_usd": 0.008,
+        "canary_input": {"keywords": ["cybersecurity"], "minAwardAmountUsd": 500000, "maxRecords": 1},
+        "required_keys": ["award_id", "recipient_name", "award_amount_usd", "recompete_window", "disclaimer"],
+    },
 ]
 
 
