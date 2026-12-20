@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.openreg-foundry/openreg-mcp",
   "title": "OpenReg Foundry — Regulatory & Public-Data Intelligence MCP",
-  "description": "Query FDA 510(k) PDF predicate trees + MAUDE trends, EU EUDAMED devices/SRNs, ClinicalTrials.gov device trials, CMS healthcare deficiency citations, and unified US commercial building permits directly from Claude, Cursor, or any MCP agent.",
+  "description": "FDA 510(k) PDF predicates, ClinicalTrials device intel, CMS deficiencies & US permit feeds.",
   "version": "1.0.0",
   "repository": {
     "url": "https://github.com/openreg-foundry/foundry",
