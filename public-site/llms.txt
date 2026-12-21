@@ -1,7 +1,7 @@
 # OpenReg Foundry — Machine-Readable Dataset & MCP Index (llms.txt)
 
 > Zero-proxy, agent-native regulatory & canonical public-data intelligence tools built exclusively on official government REST APIs and public regulatory PDFs.
-> Last refreshed: 2026-12-18 18:33 UTC
+> Last refreshed: 2026-12-21 10:02 UTC
 
 ## MCP Server (Claude, Cursor, Windsurf, Custom Agents)
 - npm Package: `@tom-openreg-foundry/mcp-server` (`npx -y @tom-openreg-foundry/mcp-server`)
