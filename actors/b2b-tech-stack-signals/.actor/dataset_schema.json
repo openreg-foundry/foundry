@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "domain": { "type": "string", "title": "Domain" },
+      "http_status": { "type": ["integer", "null"], "title": "HTTP Status" },
+      "title": { "type": "string", "title": "Page Title" },
+      "cms_or_platform": { "type": "string", "title": "Platform / CMS" },
+      "email_provider": { "type": "string", "title": "Email Provider (MX)" },
+      "has_dmarc": { "type": "boolean", "title": "DMARC" },
+      "has_pricing_link": { "type": "boolean", "title": "Pricing Page" },
+      "has_careers_link": { "type": "boolean", "title": "Careers Page" },
+      "shopify_sample_products": { "type": ["integer", "null"], "title": "Shopify SKUs" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["domain", "http_status", "cms_or_platform", "email_provider", "has_dmarc", "has_pricing_link", "has_careers_link", "shopify_sample_products"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "http_status": { "label": "HTTP", "format": "number" },
+          "cms_or_platform": { "label": "Platform", "format": "text" },
+          "email_provider": { "label": "Email (MX)", "format": "text" },
+          "has_dmarc": { "label": "DMARC", "format": "boolean" },
+          "has_pricing_link": { "label": "Pricing", "format": "boolean" },
+          "has_careers_link": { "label": "Hiring", "format": "boolean" },
+          "shopify_sample_products": { "label": "Shopify SKUs", "format": "number" }
+        }
+      }
+    }
+  }
+}

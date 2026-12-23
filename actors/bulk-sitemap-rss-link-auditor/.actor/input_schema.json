@@ -1,0 +1,36 @@
+{
+  "title": "Bulk Sitemap, RSS & Link Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Operation Mode",
+      "type": "string",
+      "description": "sitemap: recursively extract URLs from sitemap.xml/robots.txt; rss: parse RSS/Atom feed items; audit_urls: check HTTP status, redirects & broken links.",
+      "enum": ["sitemap", "rss", "audit_urls"],
+      "default": "sitemap"
+    },
+    "targets": {
+      "title": "Target Domains, Sitemaps, RSS Feeds, or URLs",
+      "type": "array",
+      "description": "URLs or domains depending on selected mode.",
+      "editor": "stringList",
+      "prefill": ["https://openreg-foundry.pages.dev/sitemap.xml"]
+    },
+    "checkHttpStatusOnSitemap": {
+      "title": "Check HTTP Status on Extracted Sitemap URLs",
+      "type": "boolean",
+      "description": "When in sitemap mode, perform HEAD/GET checks to flag 404s and redirects.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum Output Items",
+      "type": "integer",
+      "description": "Hard cap on items returned to control Pay-Per-Event spend.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  },
+  "required": ["targets"]
+}

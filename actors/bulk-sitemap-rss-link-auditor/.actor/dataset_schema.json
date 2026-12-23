@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "mode": { "type": "string", "title": "Mode" },
+      "url": { "type": "string", "title": "URL" },
+      "title": { "type": "string", "title": "Title" },
+      "published_or_lastmod": { "type": "string", "title": "Date / LastMod" },
+      "http_status": { "type": ["integer", "null"], "title": "HTTP Status" },
+      "is_broken": { "type": ["boolean", "null"], "title": "Broken?" },
+      "redirect_count": { "type": ["integer", "null"], "title": "Redirects" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["mode", "url", "title", "published_or_lastmod", "http_status", "is_broken", "redirect_count"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "mode": { "label": "Mode", "format": "text" },
+          "url": { "label": "URL", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "published_or_lastmod": { "label": "Date", "format": "text" },
+          "http_status": { "label": "HTTP", "format": "number" },
+          "is_broken": { "label": "Broken", "format": "boolean" },
+          "redirect_count": { "label": "Redirects", "format": "number" }
+        }
+      }
+    }
+  }
+}

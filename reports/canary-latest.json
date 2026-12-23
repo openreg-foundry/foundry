@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-20T05:01:08.579920+00:00",
+  "timestamp_utc": "2026-12-23T13:24:56.915426+00:00",
   "static_contracts": [
     {
       "actor": "fda-510k-predicate-graph",
@@ -18,6 +18,31 @@
     },
     {
       "actor": "us-commercial-permits-unified",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "actor": "usaspending-recompete-radar",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "actor": "bulk-pagespeed-cwv-auditor",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "actor": "rag-pdf-to-markdown-tables",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "actor": "b2b-tech-stack-signals",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "actor": "bulk-sitemap-rss-link-auditor",
       "status": "pass",
       "errors": []
     }
@@ -45,6 +70,36 @@
       "actor": "us-commercial-permits-unified",
       "status": "pass",
       "items_returned": 1,
+      "missing_keys": []
+    },
+    {
+      "actor": "usaspending-recompete-radar",
+      "status": "pass",
+      "items_returned": 1,
+      "missing_keys": []
+    },
+    {
+      "actor": "bulk-pagespeed-cwv-auditor",
+      "status": "pass",
+      "items_returned": 1,
+      "missing_keys": []
+    },
+    {
+      "actor": "rag-pdf-to-markdown-tables",
+      "status": "pass",
+      "items_returned": 1,
+      "missing_keys": []
+    },
+    {
+      "actor": "b2b-tech-stack-signals",
+      "status": "pass",
+      "items_returned": 1,
+      "missing_keys": []
+    },
+    {
+      "actor": "bulk-sitemap-rss-link-auditor",
+      "status": "pass",
+      "items_returned": 3,
       "missing_keys": []
     }
   ]

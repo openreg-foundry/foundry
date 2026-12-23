@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-pagespeed-cwv-auditor",
+  "title": "Bulk PageSpeed Insights & Core Web Vitals Auditor",
+  "description": "Bulk Google PageSpeed Insights v5 & Core Web Vitals (LCP, INP, CLS, FCP, TTFB) + Lighthouse Performance, SEO, Accessibility & Best-Practices auditor for agencies, Clay, n8n & SEO teams. Pure API, zero headless browser bloat.",
+  "version": "1.0.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

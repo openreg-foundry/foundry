@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-tech-stack-signals",
+  "title": "B2B Website Tech Stack, Shopify & DNS Buying Signals",
+  "description": "Fast zero-browser B2B domain enricher for Clay & n8n: detects 45+ technologies (Shopify, WooCommerce, Webflow, Framer, Next.js, HubSpot, Stripe, Klaviyo, GA4, Meta/TikTok Pixels), email provider (MX/SPF/DMARC), social links, pricing/careers/llms.txt pages, and Shopify SKU count.",
+  "version": "1.0.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Bulk PageSpeed & Core Web Vitals Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "PageSpeed & CWV Audits (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "csv": {
+      "type": "string",
+      "title": "PageSpeed & CWV Audits (CSV)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "title": "URL" },
+      "strategy": { "type": "string", "title": "Strategy" },
+      "performance_score": { "type": ["integer", "null"], "title": "Performance" },
+      "seo_score": { "type": ["integer", "null"], "title": "SEO" },
+      "accessibility_score": { "type": ["integer", "null"], "title": "Accessibility" },
+      "best_practices_score": { "type": ["integer", "null"], "title": "Best Practices" },
+      "lcp_ms": { "type": ["number", "null"], "title": "LCP (ms)" },
+      "cls": { "type": ["number", "null"], "title": "CLS" },
+      "ttfb_ms": { "type": ["number", "null"], "title": "TTFB (ms)" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["url", "strategy", "performance_score", "seo_score", "accessibility_score", "best_practices_score", "lcp_ms", "cls", "ttfb_ms"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "text" },
+          "strategy": { "label": "Device", "format": "text" },
+          "performance_score": { "label": "Perf", "format": "number" },
+          "seo_score": { "label": "SEO", "format": "number" },
+          "accessibility_score": { "label": "A11y", "format": "number" },
+          "best_practices_score": { "label": "Best Prac", "format": "number" },
+          "lcp_ms": { "label": "LCP (ms)", "format": "number" },
+          "cls": { "label": "CLS", "format": "number" },
+          "ttfb_ms": { "label": "TTFB (ms)", "format": "number" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Sitemap, RSS & Link Audit Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Extracted Items / Audit Results (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "csv": {
+      "type": "string",
+      "title": "Extracted Items / Audit Results (CSV)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"
+    }
+  }
+}

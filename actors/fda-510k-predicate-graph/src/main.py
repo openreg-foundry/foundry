@@ -101,7 +101,10 @@ async def _fetch_pdf_predicates(
     return [], "pdf_fetch_or_parse_error", pdf_url
 
 
-async def run_pipeline(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
+async def run_pipeline(
+    actor_input: dict[str, Any],
+    on_record=None,
+) -> list[dict[str, Any]]:
     api_key = (actor_input.get("openFdaApiKey") or os.getenv("OPENFDA_API_KEY") or "").strip()
     max_records = max(1, min(int(actor_input.get("maxRecords", 25)), 500))
     extract_pdfs = bool(actor_input.get("extractPdfPredicates", True))
@@ -112,6 +115,7 @@ async def run_pipeline(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
 
     results: list[dict[str, Any]] = []
     maude_cache: dict[str, dict[str, Any]] = {}
+    sem = asyncio.Semaphore(5)
 
     async with httpx.AsyncClient(headers={"User-Agent": USER_AGENT}) as client:
         # 1. Fetch 510(k) records in batches of up to 100
@@ -129,49 +133,54 @@ async def run_pipeline(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
                 break
             skip += batch_limit
 
-        # 2. Enrich each clearance
-        for raw in raw_510ks[:max_records]:
-            k_number = (raw.get("k_number") or "").strip().upper()
-            product_code = (raw.get("product_code") or "").strip().upper()
-            stmt_or_sum = (raw.get("statement_or_summary") or "").strip()
+        target_rows = raw_510ks[:max_records]
 
-            predicates: list[dict[str, Any]] = []
-            extraction_status = "skipped_by_input"
-            summary_pdf_url: str | None = None
-            if extract_pdfs and k_number:
-                predicates, extraction_status, summary_pdf_url = await _fetch_pdf_predicates(
-                    client, k_number, stmt_or_sum
+        # 2. Pre-fetch MAUDE rollups once per unique product code
+        if include_maude:
+            unique_codes = sorted({(r.get("product_code") or "").strip().upper() for r in target_rows if r.get("product_code")})
+            for pc in unique_codes:
+                maude_url = (
+                    f"{OPENFDA_BASE}/event.json?"
+                    f'search=device.device_report_product_code:"{pc}"&limit=100'
                 )
-                await asyncio.sleep(0.15)  # polite pacing against accessdata.fda.gov
+                maude_payload = await _fetch_json_with_retry(client, maude_url, api_key=api_key)
+                maude_cache[pc] = summarize_maude_events(pc, (maude_payload or {}).get("results") or [])
 
-            maude_summary: dict[str, Any] | None = None
-            if include_maude and product_code:
-                if product_code not in maude_cache:
-                    maude_url = (
-                        f"{OPENFDA_BASE}/event.json?"
-                        f'search=device.device_report_product_code:"{product_code}"&limit=100'
+        # 3. Enrich clearances concurrently (5x speedup) and stream records immediately
+        async def _enrich_one(raw: dict[str, Any]) -> dict[str, Any]:
+            async with sem:
+                k_number = (raw.get("k_number") or "").strip().upper()
+                product_code = (raw.get("product_code") or "").strip().upper()
+                stmt_or_sum = (raw.get("statement_or_summary") or "").strip()
+
+                predicates: list[dict[str, Any]] = []
+                extraction_status = "skipped_by_input"
+                summary_pdf_url: str | None = None
+                if extract_pdfs and k_number:
+                    predicates, extraction_status, summary_pdf_url = await _fetch_pdf_predicates(
+                        client, k_number, stmt_or_sum
                     )
-                    maude_payload = await _fetch_json_with_retry(client, maude_url, api_key=api_key)
-                    maude_cache[product_code] = summarize_maude_events(
-                        product_code, (maude_payload or {}).get("results") or []
-                    )
-                maude_summary = maude_cache[product_code]
 
-            recalls: list[dict[str, Any]] = []
-            if include_recalls and k_number:
-                recall_url = f'{OPENFDA_BASE}/recall.json?search=k_numbers:"{k_number}"&limit=20'
-                recall_payload = await _fetch_json_with_retry(client, recall_url, api_key=api_key)
-                recalls = (recall_payload or {}).get("results") or []
+                recalls: list[dict[str, Any]] = []
+                if include_recalls and k_number:
+                    recall_url = f'{OPENFDA_BASE}/recall.json?search=k_numbers:"{k_number}"&limit=20'
+                    recall_payload = await _fetch_json_with_retry(client, recall_url, api_key=api_key)
+                    recalls = (recall_payload or {}).get("results") or []
 
-            record = normalize_510k_record(
-                raw=raw,
-                predicates=predicates,
-                extraction_status=extraction_status,
-                summary_pdf_url=summary_pdf_url,
-                maude_summary=maude_summary,
-                recalls=recalls,
-            )
-            results.append(record)
+                record = normalize_510k_record(
+                    raw=raw,
+                    predicates=predicates,
+                    extraction_status=extraction_status,
+                    summary_pdf_url=summary_pdf_url,
+                    maude_summary=maude_cache.get(product_code),
+                    recalls=recalls,
+                )
+                if on_record is not None:
+                    await on_record(record)
+                return record
+
+        tasks = [asyncio.create_task(_enrich_one(raw)) for raw in target_rows]
+        results = list(await asyncio.gather(*tasks))
 
     return results
 
@@ -186,9 +195,11 @@ async def main() -> None:
         async with Actor:
             actor_input = await Actor.get_input() or {}
             await Actor.charge(event_name="apify-actor-start")
-            records = await run_pipeline(actor_input)
-            for rec in records:
+
+            async def _push(rec: dict[str, Any]) -> None:
                 await Actor.push_data(rec, charged_event_name="enriched-510k-record")
+
+            records = await run_pipeline(actor_input, on_record=_push)
             Actor.log.info(f"Finished enriching {len(records)} FDA 510(k) records.")
     else:
         raw_input = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {"kNumbers": ["K231290"], "maxRecords": 5}

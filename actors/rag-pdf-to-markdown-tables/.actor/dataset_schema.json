@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "pdf_url": { "type": "string", "title": "PDF URL" },
+      "title": { "type": "string", "title": "Title" },
+      "page_count": { "type": "integer", "title": "Pages" },
+      "word_count": { "type": "integer", "title": "Words" },
+      "estimated_tokens": { "type": "integer", "title": "Est. Tokens" },
+      "table_count": { "type": "integer", "title": "Tables" },
+      "chunk_count": { "type": "integer", "title": "Chunks" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["pdf_url", "title", "page_count", "word_count", "estimated_tokens", "table_count", "chunk_count"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "pdf_url": { "label": "PDF URL", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "page_count": { "label": "Pages", "format": "number" },
+          "word_count": { "label": "Words", "format": "number" },
+          "estimated_tokens": { "label": "Est. Tokens", "format": "number" },
+          "table_count": { "label": "Tables", "format": "number" },
+          "chunk_count": { "label": "Chunks", "format": "number" }
+        }
+      }
+    }
+  }
+}

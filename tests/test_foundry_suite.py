@@ -26,6 +26,10 @@ ct_norm = _load_module("ct_normalizer", "actors/clinicaltrials-device-intel/src/
 cms_norm = _load_module("cms_normalizer", "actors/cms-facility-deficiencies/src/normalizer.py")
 permits_norm = _load_module("permits_normalizer", "actors/us-commercial-permits-unified/src/normalizer.py")
 usaspending_norm = _load_module("usaspending_normalizer", "actors/usaspending-recompete-radar/src/normalizer.py")
+psi_parser = _load_module("psi_parser", "actors/bulk-pagespeed-cwv-auditor/src/parser.py")
+rag_conv = _load_module("rag_converter", "actors/rag-pdf-to-markdown-tables/src/converter.py")
+tech_det = _load_module("tech_detector", "actors/b2b-tech-stack-signals/src/detector.py")
+sm_parser = _load_module("sitemap_parsers", "actors/bulk-sitemap-rss-link-auditor/src/parsers.py")
 canary_mod = _load_module("ops_canary", "ops/canary.py")
 telemetry_mod = _load_module("ops_telemetry", "ops/portfolio_telemetry.py")
 
@@ -191,9 +195,42 @@ class TestCmsAndPermitsNormalizers(unittest.TestCase):
 class TestContractsAndGuardrails(unittest.TestCase):
     def test_static_actor_contracts_pass(self):
         results = canary_mod.validate_static_contracts()
-        self.assertEqual(len(results), 5)
+        self.assertEqual(len(results), 9)
         for r in results:
             self.assertEqual(r["status"], "pass", f"Contract failure: {r}")
+
+    def test_new_high_demand_actors_deterministic_logic(self):
+        # PageSpeed parser
+        psi = psi_parser.normalize_psi_response("https://example.com", "mobile", {
+            "lighthouseResult": {
+                "categories": {"performance": {"score": 0.94}, "seo": {"score": 1.0}},
+                "audits": {"largest-contentful-paint": {"numericValue": 1450.2}},
+            }
+        })
+        self.assertEqual(psi["performance_score"], 94)
+        self.assertEqual(psi["lcp_ms"], 1450.2)
+
+        # RAG PDF markdown table & chunker
+        md_tbl = rag_conv.table_to_markdown([["Col A", "Col B"], ["1", "2"]])
+        self.assertIn("| Col A | Col B |", md_tbl)
+        chunks = rag_conv.chunk_markdown("A" * 4500, chunk_size_chars=2000, overlap_chars=200)
+        self.assertGreaterEqual(len(chunks), 3)
+
+        # Tech stack detector
+        det = tech_det.analyze_html_and_headers(
+            "demo.com", 200, {"cf-ray": "123"},
+            "<title>Demo</title><script src='https://cdn.shopify.com/x.js'></script><a href='/pricing'>Pricing</a>"
+        )
+        self.assertEqual(det["cms_or_platform"], "Shopify")
+        self.assertTrue(det["has_pricing_link"])
+        self.assertEqual(tech_det.detect_email_provider(["1 aspmx.l.google.com"]), "Google Workspace")
+
+        # Sitemap & RSS parser
+        children, entries = sm_parser.parse_sitemap_xml("<urlset><url><loc>https://example.com/a</loc></url></urlset>")
+        self.assertEqual(children, [])
+        self.assertEqual(entries[0]["url"], "https://example.com/a")
+        rss_items = sm_parser.parse_rss_or_atom("<rss><channel><item><title>Post</title><link>https://example.com/p</link></item></channel></rss>", "https://example.com/feed")
+        self.assertEqual(rss_items[0]["title"], "Post")
 
     def test_spend_guardrail_levels(self):
         self.assertEqual(telemetry_mod.check_spend_guardrail(12.5)["guardrail_status"], "OK")

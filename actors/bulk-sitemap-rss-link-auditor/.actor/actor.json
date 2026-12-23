@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-sitemap-rss-link-auditor",
+  "title": "Bulk Sitemap, RSS Feed & Broken Link SEO Auditor",
+  "description": "Fast zero-browser SEO & content pipeline utility: recursively extracts all URLs from sitemap.xml/robots.txt, parses RSS/Atom feeds cleanly, or audits bulk URLs for HTTP status, redirect chains, canonical tags, and broken links. n8n/Clay/MCP ready.",
+  "version": "1.0.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

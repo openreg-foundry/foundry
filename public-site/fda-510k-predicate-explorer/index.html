@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free FDA 510(k) PDF Predicate Graph Explorer (AI Radiology &amp; Patient Monitoring) — OpenReg Foundry</title>
+  <meta name="description" content="Interactive searchable FDA 510(k) predicate device graph extracted directly from official FDA CDRH Summary PDFs across QAS, QIH, LLZ, POK, DQA, DRG, MHX &amp; DPS. Instant forward &amp; reverse predicate ancestry search." />
+  <link rel="canonical" href="https://openreg-foundry.pages.dev/fda-510k-predicate-explorer/" />
+  <style>
+    :root { --bg:#0b0f14; --panel:#131a22; --border:#233040; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    main { max-width:1160px; margin:0 auto; padding:36px 22px 80px; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    .badge { display:inline-block; font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--ok); border:1px solid rgba(52,211,153,.35); padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.6rem,3.5vw,2.35rem); letter-spacing:-.02em; }
+    .lead { color:var(--muted); max-width:820px; margin:0 0 20px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0 24px; }
+    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+    .kpi .v { font-size:1.55rem; font-weight:700; color:#fff; }
+    .kpi .l { font-size:.8rem; color:var(--muted); }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; align-items:center; }
+    input, select { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:.92rem; }
+    input { flex:1 1 320px; }
+    .btn { background:#0284c7; color:#fff; border:none; border-radius:8px; padding:10px 15px; font-weight:600; font-size:.88rem; cursor:pointer; display:inline-block; }
+    .btn.sec { background:var(--panel); border:1px solid var(--border); color:var(--text); }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .chip { background:#111c28; border:1px solid var(--border); color:#bae6fd; padding:4px 10px; border-radius:999px; font-size:.8rem; font-family:ui-monospace,monospace; cursor:pointer; }
+    .chip:hover { border-color:var(--accent); }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:.84rem; }
+    th, td { padding:9px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    th { background:#0f151d; color:var(--muted); font-weight:600; position:sticky; top:0; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.8rem; color:#bae6fd; }
+    .pill { display:inline-block; padding:2px 7px; border-radius:6px; font-size:.75rem; margin:1px 3px 1px 0; background:#192636; border:1px solid #2b425c; cursor:pointer; }
+    .pill:hover { border-color:var(--accent); }
+    .warn { color:var(--warn); font-weight:600; }
+    .small { color:var(--muted); font-size:.83rem; }
+    footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:.82rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="small"><a href="/">← OpenReg Foundry</a> · <a href="/fda-510k-predicate-graph/">API / MCP Docs</a></p>
+    <span class="badge">Open Dataset · Extracted Directly From Official FDA 510(k) Summary PDFs</span>
+    <h1>FDA 510(k) PDF Predicate Graph Explorer (AI Radiology &amp; Patient Monitoring)</h1>
+    <p class="lead">Search <strong>forward and reverse predicate ancestry</strong> across recent FDA 510(k) clearances (Product Codes <code>QAS</code>, <code>QIH</code>, <code>LLZ</code>, <code>POK</code>, <code>DQA</code>, <code>DRG</code>, <code>MHX</code>, <code>DPS</code>). Click any predicate K-number to find every clearance citing it.</p>
+
+    <div class="kpis" id="kpis">
+      <div class="kpi"><div class="v" id="k-total">—</div><div class="l">Clearances Parsed</div></div>
+      <div class="kpi"><div class="v" id="k-rate">—</div><div class="l">PDF Predicate Extraction Rate</div></div>
+      <div class="kpi"><div class="v" id="k-preds">—</div><div class="l">Unique Predicates Found</div></div>
+      <div class="kpi"><div class="v" id="k-days">—</div><div class="l">Median Review Days</div></div>
+      <div class="kpi"><div class="v" id="k-recalls">—</div><div class="l">Clearances w/ Linked Recalls</div></div>
+    </div>
+
+    <div class="small" style="margin-bottom:6px;"><strong>Top Most-Cited "Super-Predicates"</strong> (click to filter citing clearances):</div>
+    <div class="chips" id="top-preds"></div>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search K-number, cited predicate (e.g. K201555), device name, or applicant..." />
+      <select id="pc">
+        <option value="">All Product Codes</option>
+      </select>
+      <a class="btn" href="https://apify.com/openreg-foundry/fda-510k-predicate-graph">Query Any Product Code ($0.02/record)</a>
+      <a class="btn sec" href="https://github.com/openreg-foundry/foundry/blob/main/public-data/fda-510k-samd-predicate-graph-2026.csv">Download Full CSV</a>
+    </div>
+
+    <p class="small" id="status">Loading open dataset...</p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>510(k)</th>
+            <th>Code</th>
+            <th>Device &amp; Applicant</th>
+            <th>Decision (Days)</th>
+            <th>Extracted Predicate Devices (Click to Reverse-Search)</th>
+            <th>Recalls</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <strong>Need automated weekly alerts, all 6,700+ FDA Product Codes, or Claude/Cursor MCP access?</strong>
+      Run <code>npx -y @tom-openreg-foundry/mcp-server</code> or use our <a href="https://apify.com/openreg-foundry/fda-510k-predicate-graph">Apify Pay-Per-Event Actor</a>.<br/><br/>
+      <strong>Disclaimer:</strong> Informational public-data synthesis from official U.S. FDA datasets (<code>openFDA</code> &amp; <code>accessdata.fda.gov</code>). Not regulatory, legal, or clinical advice. MAUDE data is passive surveillance lacking usage denominators and cannot establish device failure rates.
+    </footer>
+  </main>
+
+  <script>
+    let ALL = [];
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function setSearch(val) {
+      document.getElementById("q").value = val;
+      render();
+    }
+
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const pc = document.getElementById("pc").value;
+      const filtered = ALL.filter((r) => {
+        if (pc && r.pc !== pc) return false;
+        if (!q) return true;
+        const pstr = (r.pr || []).map((p) => p.id).join(" ").toLowerCase();
+        return (
+          r.k.toLowerCase().includes(q) ||
+          r.pc.toLowerCase().includes(q) ||
+          r.dev.toLowerCase().includes(q) ||
+          r.app.toLowerCase().includes(q) ||
+          pstr.includes(q)
+        );
+      });
+      document.getElementById("status").textContent = `Showing ${Math.min(filtered.length, 150)} of ${filtered.length} matching clearances (${ALL.length} total in cohort).`;
+      document.getElementById("rows").innerHTML = filtered.slice(0, 150).map((r) => {
+        const pdfLink = r.pdf ? `<a href="${esc(r.pdf)}" target="_blank" rel="noopener"><code>${esc(r.k)}</code></a>` : `<code>${esc(r.k)}</code>`;
+        const preds = (r.pr || []).length
+          ? r.pr.map((p) => `<span class="pill" onclick="setSearch('${esc(p.id)}')" title="Page ${esc(p.page)} (${esc(p.confidence)})"><code>${esc(p.id)}</code> p.${esc(p.page)}</span>`).join("")
+          : `<span class="small">${esc(r.st)}</span>`;
+        const rc = r.rc > 0 ? `<span class="warn">${r.rc}</span>` : `<span class="small">0</span>`;
+        const rd = r.rd != null ? ` (${r.rd}d)` : "";
+        return `<tr>
+          <td>${pdfLink}</td>
+          <td><code>${esc(r.pc)}</code></td>
+          <td><strong>${esc(r.dev)}</strong><br/><span class="small">${esc(r.app)}</span></td>
+          <td>${esc(r.dt)}<span class="small">${rd}</span></td>
+          <td>${preds}</td>
+          <td>${rc}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    fetch("./data.json")
+      .then((r) => r.json())
+      .then((payload) => {
+        ALL = payload.records || [];
+        const ok = ALL.filter((r) => r.st === "extracted_from_summary_pdf").length;
+        const predCounts = {};
+        const codes = new Set();
+        const days = [];
+        let recalls = 0;
+        for (const r of ALL) {
+          if (r.pc) codes.add(r.pc);
+          if (r.rd != null) days.push(r.rd);
+          if (r.rc > 0) recalls++;
+          for (const p of (r.pr || [])) {
+            if (p.confidence === "high" || p.confidence === "medium") {
+              predCounts[p.id] = (predCounts[p.id] || 0) + 1;
+            }
+          }
+        }
+        days.sort((a, b) => a - b);
+        const med = days.length ? days[Math.floor(days.length / 2)] : "—";
+        document.getElementById("k-total").textContent = ALL.length;
+        document.getElementById("k-rate").textContent = ALL.length ? `${Math.round((1000 * ok) / ALL.length) / 10}%` : "—";
+        document.getElementById("k-preds").textContent = Object.keys(predCounts).length;
+        document.getElementById("k-days").textContent = `${med}d`;
+        document.getElementById("k-recalls").textContent = recalls;
+
+        const sel = document.getElementById("pc");
+        [...codes].sort().forEach((c) => {
+          const o = document.createElement("option");
+          o.value = c;
+          o.textContent = c;
+          sel.appendChild(o);
+        });
+
+        const top = Object.entries(predCounts).sort((a, b) => b[1] - a[1]).slice(0, 12);
+        document.getElementById("top-preds").innerHTML = top
+          .map(([id, cnt]) => `<span class="chip" onclick="setSearch('${esc(id)}')">${esc(id)} (${cnt}x)</span>`)
+          .join("");
+
+        render();
+      })
+      .catch((e) => {
+        document.getElementById("status").textContent = "Failed to load dataset: " + e;
+      });
+
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("pc").addEventListener("change", render);
+  </script>
+</body>
+</html>

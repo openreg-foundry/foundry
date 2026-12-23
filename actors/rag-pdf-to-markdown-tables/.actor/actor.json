@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "rag-pdf-to-markdown-tables",
+  "title": "RAG PDF to Markdown, Tables & Token Chunker",
+  "description": "Converts any batch of public PDF URLs into clean LLM/RAG-ready Markdown, page-by-page text, extracted tables, document metadata, and estimated token counts. Pure compute, zero scraping breakage, n8n/Make/MCP ready.",
+  "version": "1.0.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

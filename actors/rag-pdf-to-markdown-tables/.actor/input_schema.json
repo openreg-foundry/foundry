@@ -1,0 +1,37 @@
+{
+  "title": "RAG PDF to Markdown & Tables Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "pdfUrls": {
+      "title": "PDF URLs",
+      "type": "array",
+      "description": "Direct URLs to public PDF documents to convert into RAG-ready Markdown & structured tables.",
+      "editor": "stringList",
+      "prefill": ["https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233247.pdf"]
+    },
+    "extractTables": {
+      "title": "Extract Structured Tables",
+      "type": "boolean",
+      "description": "Extract tabular rows from each page into clean Markdown tables and JSON arrays.",
+      "default": true
+    },
+    "chunkSizeChars": {
+      "title": "Optional RAG Chunk Size (Characters, 0 = Full Document)",
+      "type": "integer",
+      "description": "If > 0, also returns overlapping RAG text chunks ready for vector embeddings.",
+      "default": 2000,
+      "minimum": 0,
+      "maximum": 20000
+    },
+    "maxPagesPerPdf": {
+      "title": "Max Pages Per PDF",
+      "type": "integer",
+      "description": "Hard cap on pages parsed per document.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 300
+    }
+  },
+  "required": ["pdfUrls"]
+}

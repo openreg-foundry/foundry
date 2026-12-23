@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "RAG PDF to Markdown Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Parsed PDF Markdown & Tables (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "csv": {
+      "type": "string",
+      "title": "Parsed PDF Summary (CSV)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"
+    }
+  }
+}

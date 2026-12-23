@@ -59,6 +59,34 @@ ACTORS = [
         "canary_input": {"keywords": ["cybersecurity"], "minAwardAmountUsd": 500000, "maxRecords": 1},
         "required_keys": ["award_id", "recipient_name", "award_amount_usd", "recompete_window", "disclaimer"],
     },
+    {
+        "slug": "bulk-pagespeed-cwv-auditor",
+        "ppe_start_usd": 0.02,
+        "ppe_unit_usd": 0.008,
+        "canary_input": {"urls": ["https://openreg-foundry.pages.dev"], "strategy": "mobile", "maxUrls": 1},
+        "required_keys": ["url", "strategy", "source", "ttfb_ms"],
+    },
+    {
+        "slug": "rag-pdf-to-markdown-tables",
+        "ppe_start_usd": 0.02,
+        "ppe_unit_usd": 0.005,
+        "canary_input": {"pdfUrls": ["https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233247.pdf"], "maxPagesPerPdf": 5},
+        "required_keys": ["pdf_url", "page_count", "word_count", "estimated_tokens", "markdown"],
+    },
+    {
+        "slug": "b2b-tech-stack-signals",
+        "ppe_start_usd": 0.02,
+        "ppe_unit_usd": 0.005,
+        "canary_input": {"domains": ["openreg-foundry.pages.dev"], "maxDomains": 1},
+        "required_keys": ["domain", "cms_or_platform", "technologies", "email_provider"],
+    },
+    {
+        "slug": "bulk-sitemap-rss-link-auditor",
+        "ppe_start_usd": 0.02,
+        "ppe_unit_usd": 0.002,
+        "canary_input": {"mode": "sitemap", "targets": ["https://openreg-foundry.pages.dev/sitemap.xml"], "maxItems": 3},
+        "required_keys": ["mode", "url"],
+    },
 ]
 
 

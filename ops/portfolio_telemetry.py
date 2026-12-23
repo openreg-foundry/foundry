@@ -18,6 +18,10 @@ ACTOR_SLUGS = [
     "cms-facility-deficiencies",
     "us-commercial-permits-unified",
     "usaspending-recompete-radar",
+    "bulk-pagespeed-cwv-auditor",
+    "rag-pdf-to-markdown-tables",
+    "b2b-tech-stack-signals",
+    "bulk-sitemap-rss-link-auditor",
 ]
 
 

@@ -1,0 +1,35 @@
+{
+  "title": "B2B Website Tech Stack & DNS Signals Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains or URLs to Enrich",
+      "type": "array",
+      "description": "List of company domains or URLs (e.g., [\"apify.com\", \"stripe.com\", \"allbirds.com\"]).",
+      "editor": "stringList",
+      "prefill": ["openreg-foundry.pages.dev", "apify.com"]
+    },
+    "checkDnsEmailSecurity": {
+      "title": "Check MX Email Provider, SPF & DMARC",
+      "type": "boolean",
+      "description": "Query DNS over HTTPS (Cloudflare DoH) to identify Google Workspace / Microsoft 365 MX records plus SPF & DMARC presence.",
+      "default": true
+    },
+    "probeShopifyCatalog": {
+      "title": "Probe Shopify /products.json When Shopify Detected",
+      "type": "boolean",
+      "description": "If a site runs Shopify, fetch public /products.json sample to return SKU count and price range.",
+      "default": true
+    },
+    "maxDomains": {
+      "title": "Maximum Domains",
+      "type": "integer",
+      "description": "Hard cap on domains enriched per run.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    }
+  },
+  "required": ["domains"]
+}
